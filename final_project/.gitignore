@@ -4,6 +4,7 @@
 /models/
 /.models/
 /runs/
+/downloads/
 /dist/
 /build/
 *.egg-info/
@@ -47,3 +48,60 @@ docs/midterm1/*.out
 /reports/thermal_pilot_20261107/xpt/full20_diagnostic/spectral_diagnostics.png
 /reports/thermal_pilot_20261107/xpt/prefix10_analysis/free_energy_differences.pdf
 /reports/thermal_pilot_20261107/xpt/prefix10_analysis/free_energy_differences.png
+
+# Full conditioning replay arrays/tables are in the verified release payload.
+# Original diagnostic/failure evidence remains in the local raw run archive.
+/reports/conditioning_20261107/**/attempt_outcomes.csv
+/reports/conditioning_20261107/**/paired_conditions.csv
+/reports/conditioning_20261107/**/paired_latents.csv
+/reports/conditioning_20261107/final_structural_distances/attempt_distances.csv
+/reports/conditioning_20261107/policy_diagnostics/
+/reports/conditioning_20261107/parent_graph_initial_identity/
+/reports/conditioning_20261107/**/*.npz
+/reports/conditioning_20261107/parent_graph/periodic_graph.json
+/artifacts/conditioning_20261107/fits/
+/artifacts/conditioning_20261107/source/
+/artifacts/conditioning_20261107/diagnostics/
+/artifacts/conditioning_20261107/data/periodic_graph.json
+/artifacts/conditioning_20261107/data/parent_spec.json
+
+# Optional full-history keys are in the authenticated companion ZIP. Keep the
+# superseded first posthoc summary locally; the paper cites the corrected v2.
+/reports/conditioning_20261107/temperature_followup/history.json
+/reports/conditioning_20261107/temperature_followup/registered_history.json
+/reports/conditioning_20261107/editor_low_request/
+
+# Preserve the unpublished first optional packet and failed portability replay.
+/artifacts/conditioning_20261107/extensions/
+
+# Full per-attempt records and arrays are preserved in the Nov8 release payload.
+# Keep compact scientific tables, figures, protocols and receipts in Git.
+/reports/overnight_20261108/**/attempt_outcomes.csv
+/reports/overnight_20261108/**/paired_attempts.csv
+/reports/overnight_20261108/**/*.npz
+
+# Full current inputs/checkpoints/raw records are authenticated release assets.
+/artifacts/overnight_20261108/*
+!/artifacts/overnight_20261108/download.json
+!/artifacts/overnight_20261108/download_raw.json
+!/artifacts/overnight_20261108/README.md
+
+# Build products stay local; the reviewed PDFs and immutable snapshots are kept.
+/docs/midterm_20261108/*.aux
+/docs/midterm_20261108/*.bbl
+/docs/midterm_20261108/*.blg
+/docs/midterm_20261108/*.log
+/docs/midterm_20261108/*.out
+/docs/research_supplement_20261108/*.aux
+/docs/research_supplement_20261108/*.bbl
+/docs/research_supplement_20261108/*.blg
+/docs/research_supplement_20261108/*.log
+/docs/research_supplement_20261108/*.out
+
+# Reviewed adaptive reports are versioned; temporary TeX build products stay local.
+/reports/adaptive_20261112/*.aux
+/reports/adaptive_20261112/*.log
+/reports/adaptive_20261112/*.out
+/reports/adaptive_20261112/*.fls
+/reports/adaptive_20261112/*.fdb_latexmk
+/reports/adaptive_20261112/*.synctex.gz

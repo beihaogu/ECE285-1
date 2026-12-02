@@ -1,8 +1,9 @@
 """Fixed-parent binary occupancy models for the bounded improvement experiment.
 
-Occupancy one means present Li. ``condition[:, 0]`` is n_Li/n_sites;
-the remaining condition is the low/not-low energy label. Exact-count losses
-and draws preserve that specified composition without post-hoc bit changes.
+Occupancy one means a present mobile ion. ``condition[:, 0]`` is its requested
+site fraction; other components encode versioned energy/descriptor classes.
+Exact-count losses and draws preserve composition without post-hoc bit changes.
+Optional physical graphs describe the fixed parent, not relaxed coordinates.
 No MLIP, coordinate relaxation, or energy gradient is part of these models.
 """
 
@@ -60,12 +61,15 @@ decoder trained with independent Bernoulli likelihood at inference time.
 
 
 @torch.no_grad()
-def sample_exact_count(logits, n, generator=None):
+def sample_exact_count(logits, n, generator=None, uniforms=None):
     """Exact conditional Bernoulli draws with row-specific target counts."""
     batch, n_sites = logits.shape
     remaining = _counts(n, batch, n_sites, logits.device).clone()
     if bool(((remaining < 0) | (remaining > n_sites)).any()):
         raise ValueError("Requested count must be between zero and n_sites")
+    if uniforms is not None:
+        if uniforms.shape != logits.shape or not bool(((uniforms >= 0) & (uniforms < 1)).all()):
+            raise ValueError("Uniform draws must have shape (batch, sites) and lie in [0,1)")
     negative = torch.finfo(logits.dtype).min / 100
     suffix = [None] * (n_sites + 1)
     dp = logits.new_full((batch, n_sites + 1), negative)
@@ -82,7 +86,9 @@ def sample_exact_count(logits, n, generator=None):
         numerator = logits[:, i] + suffix[i + 1].gather(
             1, (remaining - 1).clamp_min(0)[:, None]).squeeze(1)
         probability = (numerator - denominator).clamp_max(0).exp()
-        draw = torch.rand(batch, device=logits.device, generator=generator) < probability
+        random_value = (torch.rand(batch, device=logits.device, generator=generator)
+                        if uniforms is None else uniforms[:, i])
+        draw = random_value < probability
         take = ((remaining == n_sites - i) | draw) & (remaining > 0)
         result[:, i] = take.to(logits.dtype)
         remaining -= take.long()
@@ -126,11 +132,11 @@ class DenseCVAE(nn.Module):
         return self.decode_logits(z, c), mu, logvar
 
     @torch.no_grad()
-    def sample(self, c, n, z=None, generator=None):
+    def sample(self, c, n, z=None, generator=None, uniforms=None):
         if z is None:
             z = torch.randn((len(c), self.latent_dim), device=c.device,
                             dtype=c.dtype, generator=generator)
-        return sample_exact_count(self.decode_logits(z, c), n, generator)
+        return sample_exact_count(self.decode_logits(z, c), n, generator, uniforms)
 
 
 class ARCVAE(nn.Module):
@@ -141,26 +147,36 @@ Generation feeds back sampled occupancies. Forced zero/one choices needed to
 reach the requested count have conditional probability one and zero loss.
 Site order is the original fixed parent order, not an equivariance claim.
 """
-    def __init__(self, n_sites=48, condition_dim=2, latent_dim=8, hidden_dim=64):
+    def __init__(self, n_sites=48, condition_dim=2, latent_dim=8, hidden_dim=64,
+                 graph_encoder=None, graph_context=None, remaining_count_features=False):
         super().__init__()
         self.n_sites = n_sites
         self.condition_dim = condition_dim
         self.latent_dim = latent_dim
         self.hidden_dim = hidden_dim
         self.has_latent = latent_dim > 0
+        self.graph_context = graph_context
+        self.encoder_kind = "graph" if graph_encoder is not None else "dense"
+        self.remaining_count_features=bool(remaining_count_features)
         if self.has_latent:
-            self.encoder = nn.Sequential(nn.Linear(n_sites + condition_dim, 128), nn.SiLU(),
-                                         nn.Linear(128, 64), nn.SiLU())
-            self.mu = nn.Linear(64, latent_dim)
-            self.logvar = nn.Linear(64, latent_dim)
+            if graph_encoder is None:
+                self.encoder = nn.Sequential(nn.Linear(n_sites + condition_dim, 128), nn.SiLU(),
+                                             nn.Linear(128, 64), nn.SiLU())
+                self.mu = nn.Linear(64, latent_dim)
+                self.logvar = nn.Linear(64, latent_dim)
+            else:
+                self.encoder = graph_encoder
         self.initial_hidden = nn.Linear(condition_dim + latent_dim, hidden_dim)
-        self.gru = nn.GRU(2 + condition_dim + latent_dim, hidden_dim, batch_first=True)
+        context_dim = 0 if graph_context is None else graph_context.feature_dim
+        self.gru = nn.GRU(2 + condition_dim + latent_dim + context_dim + 2*int(self.remaining_count_features), hidden_dim, batch_first=True)
         self.output = nn.Linear(hidden_dim, 1)
 
     def encode(self, x, c):
         if not self.has_latent:
             empty = x.new_zeros((len(x), 0))
             return empty, empty
+        if self.encoder_kind == "graph":
+            return self.encoder(x, c)
         h = self.encoder(torch.cat((x, c), dim=-1))
         return self.mu(h), self.logvar(h).clamp(-12, 8)
 
@@ -175,6 +191,15 @@ Site order is the original fixed parent order, not an equivariance claim.
         index = torch.linspace(0, 1, self.n_sites, device=x.device, dtype=x.dtype)
         site = index[None, :, None].expand(len(x), -1, -1)
         inputs = torch.cat((previous, ctx[:, None, :].expand(-1, self.n_sites, -1), site), dim=-1)
+        if self.graph_context is not None:
+            inputs = torch.cat((inputs, self.graph_context.teacher_features(x)), dim=-1)
+        if self.remaining_count_features:
+            # n is a supplied condition, never x.sum(): future target labels
+            # must not enter a site's decoder through the count feature.
+            target=torch.round(c[:,0]*self.n_sites)[:,None]
+            used=F.pad(x[:,:-1],(1,0)).cumsum(1)
+            left=torch.arange(self.n_sites,0,-1,device=x.device,dtype=x.dtype)[None].expand_as(x)
+            inputs=torch.cat((inputs,torch.stack(((target-used)/self.n_sites,left/self.n_sites),dim=-1)),dim=-1)
         h0 = torch.tanh(self.initial_hidden(ctx))[None]
         values, _ = self.gru(inputs, h0)
         return self.output(values).squeeze(-1)
@@ -197,24 +222,37 @@ Site order is the original fixed parent order, not an equivariance claim.
         return self.decode_logits(z, c, x), mu, logvar
 
     @torch.no_grad()
-    def sample(self, c, n, z=None, generator=None):
+    def sample(self, c, n, z=None, generator=None, uniforms=None):
         batch = len(c)
         if z is None:
             z = torch.randn((batch, self.latent_dim), device=c.device,
                             dtype=c.dtype, generator=generator)
         remaining = _counts(n, batch, self.n_sites, c.device).clone()
+        if self.remaining_count_features and not torch.equal(torch.round(c[:,0]*self.n_sites).long(),remaining):
+            raise ValueError("Condition count disagrees with the hard sampler count")
         if bool(((remaining < 0) | (remaining > self.n_sites)).any()):
             raise ValueError("Requested count must be between zero and n_sites")
+        if uniforms is not None:
+            if uniforms.shape != (batch, self.n_sites) or not bool(((uniforms >= 0) & (uniforms < 1)).all()):
+                raise ValueError("Uniform draws must have shape (batch, sites) and lie in [0,1)")
         ctx = self._context(z, c)
         hidden = torch.tanh(self.initial_hidden(ctx))[None]
         previous = c.new_zeros((batch, 1))
         result = c.new_zeros((batch, self.n_sites))
         for i in range(self.n_sites):
             site = c.new_full((batch, 1), i / max(1, self.n_sites - 1))
-            inputs = torch.cat((previous, ctx, site), dim=-1)[:, None, :]
+            inputs = torch.cat((previous, ctx, site), dim=-1)
+            if self.graph_context is not None:
+                inputs = torch.cat((inputs, self.graph_context.step_features(result, i)), dim=-1)
+            if self.remaining_count_features:
+                left=c.new_full((batch,),self.n_sites-i)
+                inputs=torch.cat((inputs,torch.stack((remaining.to(c.dtype)/self.n_sites,left/self.n_sites),dim=-1)),dim=-1)
+            inputs = inputs[:, None, :]
             values, hidden = self.gru(inputs, hidden)
             probability = self.output(values[:, 0]).squeeze(-1).sigmoid()
-            draw = torch.rand(batch, device=c.device, generator=generator) < probability
+            random_value = (torch.rand(batch, device=c.device, generator=generator)
+                            if uniforms is None else uniforms[:, i])
+            draw = random_value < probability
             take = ((remaining == self.n_sites - i) | draw) & (remaining > 0)
             previous = take.to(c.dtype)[:, None]
             result[:, i] = previous[:, 0]
@@ -224,17 +262,93 @@ Site order is the original fixed parent order, not an equivariance claim.
 
 class ARBaseline(ARCVAE):
     """Same autoregressive decoder without latent variables or an encoder."""
-    def __init__(self, n_sites=48, condition_dim=2, hidden_dim=64):
-        super().__init__(n_sites, condition_dim, latent_dim=0, hidden_dim=hidden_dim)
+    def __init__(self, n_sites=48, condition_dim=2, hidden_dim=64, graph_context=None,remaining_count_features=False):
+        super().__init__(n_sites, condition_dim, latent_dim=0, hidden_dim=hidden_dim,
+                         graph_context=graph_context,remaining_count_features=remaining_count_features)
 
 
-def make_model(kind, n_sites=48, condition_dim=2, latent_dim=8, hidden_dim=64, cond_dim=None):
+def validate_context_spec(expected, observed):
+    """Bind immutable context geometry, without comparing learned weights.
+
+    A skeletal training spec may omit hashes until the actual model is built;
+    a serialized checkpoint includes them and is checked again after loading.
+    """
+    for key in ("version", "kernel_mode", "association", "feature_dim", "graph_hash",
+                "kernels_sha256", "angular_buffers_sha256", "directional_buffers_sha256",
+                "directional_geometry_sha256", "extra_features", "learned_mix", "channels",
+                "shell_tolerance_A", "angle_bin_boundaries_degrees", "feature_graph_cutoff_A",
+                "dimensionless_radial_alphas", "angular_zetas", "angular_lambdas", "basis_order"):
+        if key in expected and expected[key] != observed.get(key):
+            raise ValueError("Decoder context specification disagrees with reconstructed " + key)
+    if "radial_spec" in expected:
+        for key in ("feature_dim", "kernels_sha256"):
+            if expected["radial_spec"].get(key) != observed.get("radial_spec", {}).get(key):
+                raise ValueError("Decoder context specification disagrees with reconstructed radial " + key)
+
+
+def make_model(kind, n_sites=48, condition_dim=2, latent_dim=8, hidden_dim=64, cond_dim=None,
+               encoder_kind="dense", graph_data=None, graph_context=False, context_spec=None,remaining_count_features=False):
     if cond_dim is not None:
         condition_dim = cond_dim
+    if encoder_kind not in {"dense", "graph"}:
+        raise ValueError("encoder_kind must be dense or graph")
+    if latent_dim < 0:
+        raise ValueError("latent_dim must be nonnegative")
+    if not isinstance(hidden_dim, int) or hidden_dim < 1:
+        raise ValueError("hidden_dim must be a positive integer")
+    if context_spec is not None and not graph_context:
+        raise ValueError("A decoder context specification requires graph_context")
+    if remaining_count_features and kind not in {"ar","ar_cvae","ar_baseline"}:
+        raise ValueError("Remaining-count features are implemented for AR decoders only")
+    encoder = context = None
+    if encoder_kind == "graph" or graph_context:
+        if graph_data is None:
+            raise ValueError("Graph variants require an explicit serialized physical graph")
+        if kind not in {"ar", "ar_cvae", "ar_baseline"}:
+            raise ValueError("Graph variants are implemented for autoregressive models only")
+        from ..graph import PeriodicGraph, CausalGraphContext
+        from .graph_model import GraphOccupationEncoder
+        graph = PeriodicGraph.from_dict(graph_data)
+        if graph.n_sites != n_sites:
+            raise ValueError("Graph and model mobile-site dimensions differ")
+        if encoder_kind == "graph":
+            if kind == "ar_baseline":
+                raise ValueError("The no-latent AR baseline has no encoder")
+            encoder = GraphOccupationEncoder(graph, condition_dim, latent_dim)
+        if graph_context:
+            spec = {} if context_spec is None else context_spec
+            version = spec.get("version", "causal-context-v1")
+            mode = spec.get("kernel_mode", "legacy")
+            tolerance = spec.get("shell_tolerance_A", 1e-5)
+            if version in {"causal-context-v1", "causal-context-v2"}:
+                if mode != "legacy" and version != "causal-context-v2":
+                    raise ValueError("Radial-shell context needs its explicit version2 specification")
+                context = CausalGraphContext(graph, spec.get("association", "physical"),
+                                             spec.get("site_permutation"), mode, tolerance)
+            elif version == "causal-angular-hist-v1":
+                from ..angular_context import AngularHistogramContext
+                context = AngularHistogramContext(graph, shell_tolerance_A=tolerance)
+            elif version == "causal-redundant-radial-v1":
+                from ..angular_context import RedundantRadialContext
+                context = RedundantRadialContext(graph, extra_features=spec["extra_features"],
+                    shell_tolerance_A=tolerance, learned_mix=spec.get("learned_mix", False))
+            elif version == "causal-directional-v1":
+                from ..directional_context import DirectionalGraphContext
+                context = DirectionalGraphContext(graph, channels=spec.get("channels", 2),
+                                                   shell_tolerance_A=tolerance)
+            elif version == "causal-angular-smooth-v1":
+                from ..smooth_angular_context import SmoothAngularContext
+                context = SmoothAngularContext(graph,
+                    alphas=spec.get("dimensionless_radial_alphas", (0.,2.)),
+                    zetas=spec.get("angular_zetas", (1,2)),
+                    lambdas=spec.get("angular_lambdas", (1,-1)), shell_tolerance_A=tolerance)
+            else:
+                raise ValueError("Unsupported decoder context specification")
+            validate_context_spec(spec, context.to_spec())
     if kind in {"dense", "dense_bce", "dense_count"}:
         return DenseCVAE(n_sites, condition_dim, latent_dim)
     if kind in {"ar", "ar_cvae"}:
-        return ARCVAE(n_sites, condition_dim, latent_dim, hidden_dim)
+        return ARCVAE(n_sites, condition_dim, latent_dim, hidden_dim, encoder, context,remaining_count_features)
     if kind == "ar_baseline":
-        return ARBaseline(n_sites, condition_dim, hidden_dim)
+        return ARBaseline(n_sites, condition_dim, hidden_dim, context,remaining_count_features)
     raise ValueError(f"Unknown model kind {kind!r}")
