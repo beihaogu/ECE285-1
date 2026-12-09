@@ -1,81 +1,170 @@
-# Varad's writing guide
+# Varad's revision guide
 
-Edit [model](sections/model_varad.tex), [main results](sections/results_varad.tex),
-and [posterior collapse](sections/collapse_varad.tex). Aim for about two pages
-including the main table. Ricardo covers data, novelty, and the yield definition.
-Beihao covers SOAP steering, joint targeting, and other interventions.
+Your three-page preview explains the exact-count decoder clearly and makes the
+case for comparing CVAE with AR using paired runs. Keep that structure. The main
+revision is to lead with the paper's current 24-site comparison and use the
+48-site results as supporting evidence for spatial context and latent behavior.
+Aim for about two pages including the existing main table. Ricardo covers data,
+symmetry, and the yield definition. Beihao covers representation and decoder
+ablations, SOAP, and attempts to make the latent useful.
 
-## Model and baselines
+## What to keep and change from the preview
 
-- Describe how a GRU writes the mask in a fixed order. At site $i$, it sees
-  the request, its running state, the remaining Li count, and summaries of
-  already assigned neighboring sites. When feasibility forces an occupied
-  site or vacancy, the sampling rule enforces it. Explain how this keeps every
-  sample at the requested count.
-- Introduce the encoder's Gaussian mean and variance, the reparameterized draw
-  during fitting, and the standard Gaussian draw used at generation. Explain
-  reconstruction as the sum of per-site Bernoulli negative log probabilities
-  over unforced decisions. Exact-count constraints give a forced decision
-  probability one and zero reconstruction loss. Describe the annealed KL as a penalty for departing from the prior. Add an
-  equation with named terms. In the AR control the same site-by-site reasoning
-  uses the observed request and prefix, with the latent input omitted.
-- Describe uniform sampling of labeled masks at fixed count, followed by
-  symmetry reduction for scoring, and a one-swap donor mutation. Each
-  mutation moves one Li from an occupied site to an empty site. Donors come from
-  TRAIN in the requested interval. Explain early feasibility and symmetry
-  evaluation in the experimental setup rather than a second derivation.
-- Report the main settings from the saved recipes (two latent dimensions for
-  N24, Adam, width 64, batch 512, 4,000 updates, five paired fits). Describe the
-  historical N48 settings only if you use that experiment. [Training code and recipes](../../scripts/final_paper_20261212/README.md)
+| In your preview | For the shared draft |
+| --- | --- |
+| **Protocol.** Exact Li count, site-by-site GRU, causal neighbor summaries, and a short explanation of the reconstruction and KL terms. | Keep this explanation in [the model section](sections/model_varad.tex). State that the *neural* models use a GRU. Present uniform sampling and one-swap mutation as separate algorithms. Describe the 24-site settings first. |
+| **Table 1 and Figure 1.** A clear baseline ladder and individual-fit dots. | Use the existing [24-site main table](tables/n24_main.tex), which includes all three energy references. Your 62.0% UMA / 63.5% MACE result is useful as a short, labeled 48-site example. The preview's full historical table and bar chart would repeat much of the comparison. |
+| **Posterior collapse.** The explanation of an AR decoder already having the prefix, and the distinction between reconstruction and generation. | Keep both. Describe small KL and inactive coordinates as diagnostics, then use the matched AR comparison and the intervention on $z$ to assess what the decoder actually uses. |
+| **Figure 2 and Table 2.** Learning curves and paired comparisons for $D=1,2,4$. | Keep the idea of looking at trajectory and paired changes. For the main text, reference the [24-site latent intervention figure](figures/latent_control.pdf). The 48-site dimension table can support a short historical note. Its proposal pool and novelty history differ from your first table, so give it its own scope if included. |
+| **Takeaway.** Spatial context is the clearest source of the 48-site improvement. | Tie that claim to the matched graph-CVAE context comparison. Phrase the AR result as “the radial CVAE showed little incremental energy-window yield over the matched radial AR.” A richer encoder can give useful latent control, which leads into Beihao's section. |
 
-## Main results
+Your first table uses the frozen 48-site assessment with 12, 24, or 36
+occupied Li sites, three energy classes, a 278,382-orbit novelty history, and
+three replicates. In that assessment, adding context to the graph CVAE moved
+UMA yield from about 34.4% to 62.0%. This version used nearest-shell and
+distance-decay weightings for the occupied, vacant, and unassigned fractions.
+The later three-shell comparison and your paired dimension table use their own
+protocols. MACE scored a prespecified subset of the same historical proposals
+using MACE-derived cutoffs, which provides a second surrogate check.
+[Historical audit](../../reports/conditioning_20261107/independent_final_metrics/README.md) · [Context implementation and assessment](../CONDITIONING_STUDY.md#measured-spatial-development-result-and-its-latent-limitation) · [Later dimension study](../../artifacts/final_paper_20261212/results/n48/development/dimension_sweep.tex)
 
-Use [Table 1 source](tables/n24_main.tex), the [three-way result table](../../artifacts/final_paper_20261212/results/n24/three_way/three_way_results.csv),
+## Write the three sections in this order
+
+### 1. Model and baselines
+
+Edit [`sections/model_varad.tex`](sections/model_varad.tex), which is included
+under `sec:methods`. Follow Ricardo's notation $o_i$ for occupancy, $M$ for
+the number of sites, and $c$ for the request. Factor the conditional probability
+into one site decision at a time. Explain how the hidden state, previous
+occupancy decisions, remaining Li count, and radial neighbor summaries feed the
+GRU. At each site, a zero remaining count forces vacancy. If the remaining
+count equals the number of sites left, occupancy is forced. Both cases have
+probability one and contribute zero reconstruction NLL.
+
+During CVAE fitting, the encoder takes the complete mask and condition and
+outputs the Gaussian mean and variance. Explain the reparameterized draw, the
+sum of Bernoulli negative log likelihoods on unforced sites, and the annealed
+KL penalty. Sampling starts with $z$ drawn from the standard normal prior. The
+matched AR uses the same count-constrained radial decoder without the input $z$
+or a KL term. Give the main 24-site settings once: $D=2$ for the CVAE, width 64,
+batch 512, Adam, 4,000 updates, and final KL weight 0.1. Introduce uniform
+fixed-count draws over labeled masks and mutation of a TRAIN donor in the
+requested interval by exchanging one occupied and one vacant site. Link the
+model text to Ricardo's existing yield equation, `eq:useful-yield`.
+[Exact training recipe](../../scripts/final_paper_20261212/README.md) · [Evaluation subsection](sections/evaluation.tex)
+
+### 2. Main sampling results
+
+Edit [`sections/results_varad.tex`](sections/results_varad.tex). Keep
+`sec:results` and the existing table input, `tables/n24_main`. Start with the
+four-method comparison on the shared 2,048-mask TRAIN cohort at 12 of 24 Li
+sites. The three columns use UMA on MACE-relaxed endpoints, UMA on its own
+endpoints, and MACE on its own endpoints. Each reference has its own TRAIN-based
+energy boundaries. State which reference you mean when quoting a number.
+
+- **Baseline ladder.** Under UMA-on-MACE, uniform, one-swap mutation,
+  percentile radial AR, and percentile radial CVAE yield 7.80%, 19.91%,
+  26.60%, and 27.34%. The two neural models also beat mutation under both native
+  references. CVAE minus AR is $+0.73\pm1.35$, $+0.33\pm1.40$, and $+0.51\pm1.24$
+  percentage points for the mixed, native UMA, and native MACE references.
+  These are means and sample SDs of the five within-seed differences.
+- **Conditioning.** The headline rows use a continuous scalar giving the
+  desired TRAIN energy percentile, for example the median. Scoring uses nine
+  TRAIN-derived windows, each with 512 attempts per fit. The separate
+  `multibin` run supplies three labels (LOW, MIDDLE, HIGH), split at the
+  20th and 80th TRAIN percentiles. Each of the same nine scoring windows gets
+  the coarse label of its midpoint. Under UMA-on-MACE, this gives 17.05% AR
+  and 16.87% CVAE. The nine-window grid uses the same success criterion for
+  all conditioning methods. Use continuous
+  energy in eV/atom as an intermediate comparison if space permits.
+- **Reference sensitivity.** The original CVAE's saved proposals yield
+  27.34% with mixed scoring, 26.78% with native UMA scoring, and 18.65% with
+  native MACE scoring. Retraining on MACE labels for the same TRAIN masks
+  gives 25.01% under native MACE. Distinguish replay of fixed masks from
+  generating new masks after retraining. Keep this about surrogate reference
+  sensitivity on the SEARCH development catalogue. Relative to the mixed
+  reference, native UMA changes the relaxation model and keeps UMA as scorer.
+  Native MACE changes the scorer on the same MACE-relaxed geometries.
+- **Historical context.** Use the 48-site result for one concrete example of
+  why neighbor summaries help. Put its parent size and three Li counts
+  alongside the number. The larger percentages arise under a different yield
+  protocol and cannot be used to measure a gain over the 24-site model.
+
+[Three-way results](../../artifacts/final_paper_20261212/results/n24/three_way/RESULTS.md) · [Paired contrasts](../../artifacts/final_paper_20261212/results/n24/three_way/three_way_contrasts.csv) · [Frozen proposal replay](../../artifacts/final_paper_20261212/results/n24/three_way/frozen_proposal_summary.csv)
+
+### 3. Diagnose the radial CVAE's latent behavior
+
+Edit [`sections/collapse_varad.tex`](sections/collapse_varad.tex), preserving
+`sec:collapse`. The shared figure in Beihao's section is `fig:latent-control`.
+You can refer to panel (a) here. Separate the following observations and the
+mechanism that could explain them.
+
+1. **Small KL and inactive coordinates.** In exact posterior collapse, the
+   encoder returns the prior regardless of the input mask. Small validation
+   KL is evidence that the encoder distributions are close to the prior.
+   Where your historical table uses “active,” specify the across-VAL variance
+   of the posterior **mean** of each coordinate, with a threshold of
+   $10^{-3}$. The mean posterior **variance** (around 0.9 in your paired table)
+   instead measures the spread of the distribution around each encoded mean.
+   High KL in the dense runs shows a departure from the prior. It does not by
+   itself establish what the decoder uses or why the dense runs yield less.
+   If you keep a learning curve, label its 48-site VAL scope. Keep that curve
+   separate from cross-study plots of yield versus KL.
+2. **Intervention and matched AR.** In the mixed 24-site reference, with the
+   energy request and site-sampling draws fixed, setting $z=0$ changed the
+   generated symmetry orbit in 13.49% of paired draws. It changed the
+   novel correct-window yield by only $-0.048\pm0.351$ percentage points.
+   That makes “some structures depend on $z$, with little measured yield
+   benefit” more precise than “the decoder ignores $z$.” The paired AR
+   differences are small compared with their variability. The measurements
+   do not establish exact equivalence. Cite the recorded pairing when
+   describing shared data order or sampling draws. Matching seed numbers alone
+   does not verify either.
+3. **Explanation and bridge.** The decoder can already predict much of the
+   next decision from the true prefix during fitting, the requested count
+   and energy, and nearby sites. The KL penalty then makes reliance on the
+   encoder costly. Present this as an explanation consistent with the
+   diagnostics. Your dense-CVAE example illustrates that reconstruction with
+   encoder samples can improve while generation from the prior shows lower
+   yield. Treat a posterior–prior mismatch as a possible explanation. End
+   by pointing to Beihao's tests of whether an encoder with more physical
+   information can make $z$ useful for steering.
+
+[Latent interventions](../../artifacts/final_paper_20261212/results/n24/three_way/three_way_results.csv) · [Fit-level evidence](../../artifacts/final_paper_20261212/results/n24/three_way/per_seed.csv) · [Existing bibliography](references.bib)
+
+## AI writing handoff
+
+Paste the prompt below into ChatGPT or Claude and attach this guide, your
+`section_varad.tex` preview, the current `main.tex`, Ricardo's
+`sections/data.tex` and `sections/evaluation.tex`, your three current section
+files, and the linked [three-way results](../../artifacts/final_paper_20261212/results/n24/three_way/RESULTS.md)
 and [paired contrasts](../../artifacts/final_paper_20261212/results/n24/three_way/three_way_contrasts.csv).
-The main outcome is percent of all attempts that produce a distinct eligible
-mask with an energy in the requested window. The table uses nine windows and
-512 attempts per window.
+Attach `references.bib` if asking for citations. Use the checked-in summaries
+for the data.
 
-- Start with the four-method comparison. In the mixed reference, yield goes
-  from 7.80% uniform to 19.91% mutation, 26.60% radial AR, and 27.34% radial
-  CVAE. AR and CVAE also beat mutation under each native reference. When
-  reporting mean differences, compute them within each seed before taking the
-  mean and sample SD. The radial CVAE minus AR contrasts are
-  +0.73 ± 1.35, +0.33 ± 1.40, and +0.51 ± 1.24 percentage points for mixed,
-  native UMA, and native MACE. These fits give limited evidence for a
-  latent-specific yield gain.
-- Explain why a continuous percentile request may be easier to use than a
-  broad label. On the **same nine-window assessment**, the CVAE gains
-  8.83–10.47 points over three-bin conditioning across the three references.
-  The coarse condition groups windows during training. Continuous raw energy
-  is an intermediate check. Separate changes in the request representation
-  from changes in the score reference.
-- Use fixed-proposal replay to interpret the reference sensitivity. The
-  original CVAE's 27.34% becomes 26.78% under UMA on UMA and 18.65% under MACE
-  on MACE. Each evaluator uses its own TRAIN thresholds. Training under MACE
-  and evaluating with that same reference gives 25.01%. The first comparison
-  changes scoring for the same masks. The latter changes the training labels
-  with the mask cohort held fixed. [Frozen replay and native-training results](../../artifacts/final_paper_20261212/results/n24/three_way/)
-- If you add the older N48 result, label its three composition and coarse
-  request setting. Its 62–63% values use a different candidate pool, proposal
-  protocol, and history. A small radial-context result is enough. [Frozen N48 summaries](../../artifacts/final_paper_20261212/results/n48/frozen_final/)
+> Revise my ECE 285 paper sections using the attached VARAD.md as the
+> assignment. Preserve the clear explanations from my preview. Where evidence
+> differs, use the current shared manuscript and the published result tables.
+> Lead with the 24-site SEARCH benchmark and continuous percentile
+> conditioning. Give the 48-site frozen result its own context if retained.
+> Return three separate LaTeX fragments for model_varad.tex, results_varad.tex,
+> and collapse_varad.tex, with a combined target of about two pages including
+> the existing table. Keep the headings and labels from the current
+> fragments, including the table input. Return fragments ready for the shared
+> build, with the document preamble in main.tex. Reuse the data and yield definitions
+> and point to the shared latent figure in Beihao's section. Explain the decoder,
+> conditioning, and latent diagnostics in plain technical language. Distinguish
+> changes in individual samples from changes in yield. Give every numerical
+> claim its reference, comparison, and sample scope. Use the existing
+> bibliography keys where needed. After the LaTeX, give me a short
+> claim-to-source list and flag any statement the supplied files do not
+> verify. Keep uncertain claims out of the draft until I can verify them.
 
-## Posterior collapse
-
-Explain why reconstructing masked patterns accurately can coexist with weak
-latent use. During fitting the powerful decoder already sees the true prefix,
-and both training and generation supply composition, energy, and local
-context. The KL term charges for departures from the prior. If the prefix and
-request already predict most decisions, the decoder gains little by relying on
-the encoder. This is a plausible mechanism supported by diagnostics.
-
-State separately what the experiments measured. Compare per-fit KL, generated
-orbit changes, yield change after zeroing the latent, and the matched AR yield.
-A paired latent change can swap particular configurations while preserving the
-rate of correct-window discoveries. Zeroing the radial vector changes mixed
-yield by −0.048 ± 0.351 percentage points. Close with a bridge to Beihao's SOAP
-case, where intervening on the latent has a much larger effect. [Per-seed diagnostics and comparison](../../artifacts/final_paper_20261212/results/n24/three_way/) · [Latent figure](figures/latent_control.pdf)
-
-Before review, confirm every percentage has a named reference, split, and
-denominator. Use percentage points for subtraction and sample SD for
-across-fit variability. Keep TEST outside analysis and tuning.
+Review the returned claims against the linked rows. In particular, check
+whether a value uses the three-fit historical assessment, a separate
+five-fit dimension study, or the five-fit 24-site comparison. Use sample SD
+for the published error bars and reserve “confidence interval” for an
+interval with a documented calculation. Use the [shared build instructions](README.md#build-and-edit)
+to check labels and page length. Open your pull request from a personal
+writing branch into `project/final-paper-20261208`. Include the three revised
+fragments and any new figure source with the evidence for its caption.

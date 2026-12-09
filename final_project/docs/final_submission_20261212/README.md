@@ -2,8 +2,14 @@
 
 [Read the compiled collaboration draft](main.pdf) or edit [the LaTeX source](main.tex).
 The draft contains Ricardo's sections, the shared main results table, and two figures.
-Varad and Beihao have their own section files and guides. The guide links go
-directly to the results and code for each section.
+Varad and Beihao have their own section files and guides, with links to
+the evidence for each section.
+
+**Varad's revision starts here.** The [updated guide](VARAD.md#what-to-keep-and-change-from-the-preview)
+reviews the three-page preview and Overleaf bundle. It shows what to reuse
+from the 48-site analysis and how to lead with the 24-site results in this draft.
+The [AI writing handoff](VARAD.md#ai-writing-handoff) has the attachment list,
+a paste-ready prompt, and instructions for returning edits to the shared draft.
 
 | Writer | Sections | Start here |
 | --- | --- | --- |
