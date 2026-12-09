@@ -1,5 +1,7 @@
 # Varad's revision guide
 
+[Read the paper overview and DGM primer](PAPER_OVERVIEW.md)
+
 Your three-page preview explains the exact-count decoder clearly and makes the
 case for comparing CVAE with AR using paired runs. Keep that structure. The main
 revision is to lead with the paper's current 24-site comparison and use the
@@ -134,7 +136,10 @@ mechanism that could explain them.
 
 ## AI writing handoff
 
-Paste the prompt below into ChatGPT or Claude and attach these files:
+Read the [paper overview and DGM primer](PAPER_OVERVIEW.md) first. It covers
+the full paper structure, the shared results, and the relationship between
+autoregressive sampling and the CVAE. Paste the prompt below into ChatGPT or
+Claude and attach the overview with these files:
 
 - [This guide](VARAD.md), your earlier `section_varad.tex` preview, and the
   current [model](sections/model_varad.tex), [results](sections/results_varad.tex),

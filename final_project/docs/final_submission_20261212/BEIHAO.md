@@ -1,5 +1,7 @@
 # Beihao's writing guide
 
+[Read the paper overview and DGM primer](PAPER_OVERVIEW.md)
+
 Edit [ablations and physical control](sections/ablations_beihao.tex). Aim for
 about two pages including the [latent intervention figure](figures/latent_control.pdf).
 Your independent audit can corroborate the interpretation of weak latent use.
@@ -78,8 +80,10 @@ the sample SD and reference with each quantitative comparison.
 
 ## AI writing handoff
 
-Paste the prompt below into ChatGPT or Claude. Attach these files so the tool
-can work from the same draft and evidence as the rest of the team.
+Read the [paper overview and DGM primer](PAPER_OVERVIEW.md) first. It explains
+the paper's overall claims and how your ablations connect to the main results.
+Paste the prompt below into ChatGPT or Claude and attach the overview with
+the files below.
 
 - [This guide](BEIHAO.md), [your LaTeX fragment](sections/ablations_beihao.tex),
   and the [latent intervention figure](figures/latent_control.pdf).
