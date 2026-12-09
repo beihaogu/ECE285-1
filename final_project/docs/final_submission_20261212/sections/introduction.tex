@@ -1,0 +1,50 @@
+\section{Introduction and related work}
+A lithium-ion battery moves lithium between electrodes during charge and
+discharge. In the cathode material lithium cobalt oxide, LiCoO$_2$ (LCO),
+the lithium occupies sites between cobalt--oxygen slabs. Direct recycling
+seeks to restore the cathode by replenishing lithium, as demonstrated by
+hydrothermal processing of spent LCO \citep{shi2018}. Two crystals with
+the same amount of lithium can arrange their occupied and empty sites
+differently and have different energies \citep{vanderVen1998}. The number
+of arrangements grows quickly with cell size, making it difficult to
+screen them systematically.
+
+Density functional theory (DFT) estimates the electronic energy of a
+specified atomic structure and the forces on its atoms. Machine-learned
+interatomic potentials (MLIPs) approximate those quantities at lower
+computational cost. A single-point evaluation measures the energy of a
+fixed geometry. In a relaxation, the predicted forces guide the atoms
+toward a nearby energy minimum. We use energies from two pretrained
+potentials, UMA and MACE \citep{uma2025,mace2022}, to evaluate vacancy
+arrangements under these protocols.
+
+We ask whether a conditional variational autoencoder can discover more
+distinct configurations in a requested energy range than uniform sampling,
+one-site exchanges, and a spatial autoregressive model at the same proposal
+budget. We also ask what information the CVAE's latent vector carries and
+whether changing it can steer generation. Vacancy patterns across a range
+of energies could diversify the geometries chosen for reference calculations
+and help cover more of the potential energy surface when fine-tuning a
+potential. This study measures the quality of the generated proposals.
+
+\paragraph{Related work.}
+Variational autoencoders learn to encode data as distributions over latent
+vectors and to decode samples from those distributions
+\citep{kingma2014,sohn2015}. A conditional VAE supplies a user-specified
+request to guide generation. We also test an autoregressive model, which
+builds a configuration by predicting each site in turn from previous
+decisions \citep{wu2019}. A powerful decoder can reconstruct patterns
+with little reliance on the latent vector, so we compare equivalent
+generators and intervene on the latent directly
+\citep{alemi2018,dieng2019}.
+
+Wakamiya and Ishikawa use a convolutional CVAE to generate Pt--Ni catalyst
+surfaces \citep{wakamiya2026}. Their model represents atom types on a lattice
+and targets alloy formation energy, a measure of stability, and overpotential,
+the extra voltage needed to drive a catalytic reaction. Their iterative
+workflow uses atomistic evaluations to select structures for subsequent
+rounds. We adapt conditional lattice generation to vacancies in a periodic
+bulk crystal. Our experiments enforce an exact lithium count, identify new
+patterns under lattice symmetry, and compare energy targeting and structural
+control across several decoder and encoder designs
+(Fig.~\ref{fig:workflow}).

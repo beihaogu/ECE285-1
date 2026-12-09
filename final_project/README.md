@@ -1,11 +1,22 @@
 # Cathode vacancy generation: project overview
 
-**Latest integrated update (November 13):** start with the
+## Final paper
+
+- [NeurIPS draft and writing assignments](docs/final_submission_20261212/README.md)
+- [Compact results, figures, and development caches](artifacts/final_paper_20261212/README.md)
+- [Rebuild the tables and reproduce the generator experiments](scripts/final_paper_20261212/README.md)
+
+The main 24-site benchmark now compares the same vacancy masks under three
+energy references, including UMA and MACE evaluated at their own relaxed
+endpoints. The paper describes the 48-site unrelaxed study separately. Older
+course and research experiments remain accessible below.
+
+**November 13 integrated update:** start with the
 [overview report](reports/adaptive_20261112/overview.pdf),
 [detailed methods and results](reports/adaptive_20261112/technical_report.pdf),
 and [rebuild instructions](reports/adaptive_20261112/README.md).
 The [compact evidence packet](artifacts/adaptive_20261112/README.md) contains
-source-bound tables and audit receipts. The current shared branch is `main`.
+source-bound tables and audit receipts.
 [Repository layout and historical worktrees](docs/REPOSITORY_LAYOUT.md) explains
 where earlier code, raw runs, and archived checkouts are retained.
 

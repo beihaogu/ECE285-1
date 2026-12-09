@@ -1,0 +1,18 @@
+\section{Ablations and physical control}
+\label{sec:ablations}
+\begin{figure}[t]
+  \centering
+  \includegraphics[width=\linewidth]{figures/latent_control.pdf}
+  \caption{Paired latent interventions in the 24-site benchmark. (a) Change in
+  novel, correct-window yield after replacing the sampled latent with zero.
+  (b) Change in layer-order power when varying the latent along a direction
+  fitted on the training set, with the energy request fixed. Points and bars
+  show means and sample standard deviations over five paired fits.
+  Layer-order shifts are reported in training-set standard deviations.}
+  \label{fig:latent-control}
+\end{figure}
+\emph{Beihao drafting.} The figure anchors the comparison between the radial
+CVAE and the model with a richer structural encoder. The section will connect
+these interventions to the representation and decoder ablations, then compare
+prior calibration and explicit conditioning on joint energy and ordering
+requests.

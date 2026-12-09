@@ -1,0 +1,62 @@
+\section{Data and structural representation}
+In the layered O3 structure considered here, lithium occupies sites between
+periodic cobalt--oxygen slabs. An occupation vector $o\in\{0,1\}^{M}$ records a present lithium atom as
+$o_i=1$ and a vacancy as $o_i=0$. Its retained count is $n=\sum_i o_i$, and
+$x=n/M$ is the fraction of pristine lithium remaining. The parent crystal
+defines the site order, coordinates, and periodic cell. Deleting lithium at
+zero-valued sites constructs a structure without moving its remaining atoms.
+This representation restricts the output to site ordering in the O3 host.
+The output geometry is specified by the parent coordinates and the mask.
+
+\paragraph{N48: fixed-parent labels and latent diagnostics.}
+The Li$_{48}$Co$_{48}$O$_{96}$ parent has $M=48$ lithium sites and 144 fixed
+Co/O atoms. We study $n=12,24,36$, corresponding to $x=0.25,0.50,0.75$ and
+$144+n$ present atoms. UMA-S-1.2.1/\texttt{omat} labels these unrelaxed deletion
+structures; MACE-MH-1/\texttt{omat\_pbe} scores matched proposals separately.
+The inherited split contains 40,157 TRAIN, 4,967 VAL, and 5,123 TEST orbits.
+TRAIN defines fits and composition-specific energy quantiles. VAL supports
+declared checkpoint selection. The assessment retains 192 permutations of
+the Li sites that preserve the periodic parent. Later experiments share parts
+of the broader development history with the original assessment, so we
+interpret this benchmark in the context of its frozen exclusions.
+
+\paragraph{N24: continuous requests with endpoint labels.}
+The smaller parent is Li$_{24}$Co$_{24}$O$_{48}$, with $M=24$ sites and
+$n=12$ retained Li, giving Li$_{12}$Co$_{24}$O$_{48}$ and 84 present atoms.
+Of 10,496 distinct occupancy patterns under 288 parent permutations,
+9,856 are in the development pool (SEARCH), 128 in validation (VAL), and
+512 in a protected TEST set. We select the same 2,048 TRAIN patterns from
+SEARCH before using their energies. Every mask identifies an initial vacancy
+pattern and an archived endpoint with atoms relaxed at fixed cell. We
+compare three energy references: UMA on MACE-relaxed endpoints, UMA on
+UMA-relaxed endpoints, and MACE on MACE-relaxed endpoints. This design
+lets us change the geometry while holding the scoring model fixed, or
+change the scoring model while holding the geometry fixed. We fit nine
+energy windows to the empirical TRAIN percentiles of energy per atom,
+separately for each reference. The percentiles describe the labelled
+configurations, with each TRAIN orbit receiving the same weight.
+
+\paragraph{Features and identity.}
+Periodic graphs connect sites based on the minimum distance between their
+periodic images. We group neighbors into distance shells, or sets of sites
+at the same radial distance from a central site. At generation the decoder
+uses the assignments made so far to count occupied, vacant, and unassigned
+sites in each shell. Neighbor summaries give the decoder information about
+local arrangement as it builds a full mask. Angular summaries add information
+about directions that share the same radial distance.
+
+Smooth Overlap of Atomic Positions (SOAP) describes local atomic densities
+with a rotation-invariant summary of radial and angular information
+\citep{bartok2013}. We evaluate it on pristine-derived deletion coordinates at
+each candidate Li-site center, including empty sites, and use it as an encoder
+feature. The 24-site settings are $r_{\rm cut}=5$\,\AA, $n_{\max}=l_{\max}=4$,
+and a Gaussian width of $0.5$\,\AA. We normalize with TRAIN statistics and
+retain 146 of 390 channels after screening near-constant channels. At
+generation the decoder receives the sampled latent as well as its request and
+prefix inputs.
+
+A periodic translation or other parent-preserving symmetry can map a
+mask to a different binary vector with the same physical arrangement.
+The set of equivalent masks is a symmetry orbit. We identify each orbit
+by a canonical mask and use that identity for splitting, matching endpoint
+energies, and evaluating novelty.

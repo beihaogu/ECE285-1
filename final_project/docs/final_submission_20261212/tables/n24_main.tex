@@ -1,0 +1,19 @@
+\begin{table}[t]
+\centering
+\caption{Novel, correct-window yield (\%) on the 24-site development catalogue.
+Columns identify the energy model and the model used to relax atomic positions.
+Each column uses its own TRAIN-derived windows. Entries show mean and sample
+standard deviation over five paired fits or proposal replicates.}
+\label{tab:n24-main}
+\small
+\begin{tabular}{lrrr}
+\toprule
+Method & UMA on MACE & UMA on UMA & MACE on MACE \\
+\midrule
+Uniform fixed count & $7.80\pm0.62$ & $7.77\pm0.76$ & $8.21\pm0.43$ \\
+One-swap mutation & $19.91\pm0.82$ & $20.57\pm0.57$ & $18.80\pm0.89$ \\
+Percentile-conditioned radial AR & $26.60\pm0.73$ & $26.19\pm0.22$ & $24.51\pm0.74$ \\
+Percentile-conditioned radial CVAE & $27.34\pm0.96$ & $26.53\pm1.24$ & $25.01\pm0.68$ \\
+\bottomrule
+\end{tabular}
+\end{table}

@@ -1,0 +1,87 @@
+{
+  "version": "explicit-layer-order-n24-v1",
+  "n_sites": 24,
+  "n_target": 12,
+  "observable": "Dimensionless first layer-normal Fourier power of (occupancy - 0.5), divided by 12^2",
+  "parent_sha256": "e29715ded0739647f9b3ce7969f68ad5139905ea80b9d90bd4730c8886c6842f",
+  "train_ids_sha256": "d23ae186ff29c6d21c820356f440164103551204d3ebaeb27c8aca4a294840c2",
+  "train_count": 2048,
+  "mean": 0.04458279077841578,
+  "scale": 0.04472352122726625,
+  "windows": [
+    {
+      "index": 0,
+      "lower_eV_atom": null,
+      "upper_eV_atom": -5.742697382007828,
+      "train_count": 228,
+      "q25": 0.00694444442400787,
+      "q75": 0.020833333333579326
+    },
+    {
+      "index": 1,
+      "lower_eV_atom": -5.742697382007828,
+      "upper_eV_atom": -5.742184088760047,
+      "train_count": 227,
+      "q25": 0.006944444437960257,
+      "q75": 0.020833333346793714
+    },
+    {
+      "index": 2,
+      "lower_eV_atom": -5.742184088760047,
+      "upper_eV_atom": -5.740247523601323,
+      "train_count": 228,
+      "q25": 0.026041666670031757,
+      "q75": 0.062499999980547415
+    },
+    {
+      "index": 3,
+      "lower_eV_atom": -5.740247523601323,
+      "upper_eV_atom": -5.739294487310737,
+      "train_count": 227,
+      "q25": 0.006944444444198454,
+      "q75": 0.06249999998054741
+    },
+    {
+      "index": 4,
+      "lower_eV_atom": -5.739294487310737,
+      "upper_eV_atom": -5.738754415667397,
+      "train_count": 228,
+      "q25": 0.0069444444377142495,
+      "q75": 0.04861111105702358
+    },
+    {
+      "index": 5,
+      "lower_eV_atom": -5.738754415667397,
+      "upper_eV_atom": -5.736927741321607,
+      "train_count": 227,
+      "q25": 0.027777777798214363,
+      "q75": 0.11111111100342802
+    },
+    {
+      "index": 6,
+      "lower_eV_atom": -5.736927741321607,
+      "upper_eV_atom": -5.73556750874217,
+      "train_count": 228,
+      "q25": 0.027777777791730164,
+      "q75": 0.09027777779246814
+    },
+    {
+      "index": 7,
+      "lower_eV_atom": -5.73556750874217,
+      "upper_eV_atom": -5.733353679339139,
+      "train_count": 227,
+      "q25": 0.020833333354507905,
+      "q75": 0.09027777767731689
+    },
+    {
+      "index": 8,
+      "lower_eV_atom": -5.733353679339139,
+      "upper_eV_atom": null,
+      "train_count": 228,
+      "q25": 0.020833333279245806,
+      "q75": 0.08333333322565026
+    }
+  ],
+  "train_scope": "Unweighted TRAIN mean/population SD and linear within-window quantiles",
+  "identity": "89f7e9d6d48f19c0293eaf09ad56badf02e551b404a3c96596260305de32d4a9"
+}

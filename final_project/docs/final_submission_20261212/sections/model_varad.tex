@@ -1,0 +1,14 @@
+\subsection{Count-constrained autoregressive generation}
+\emph{Varad drafting. See \texttt{VARAD.md} for the implementation and
+derivation.} Both neural models decide which sites to occupy one at a time
+in a fixed site order. They share a gated recurrent unit (GRU) decoder that
+receives the request, previous decisions, and the remaining lithium count.
+The decoder also summarizes the occupancy of sites already assigned in
+each distance shell around the present site. For a mask $o$ and request $c$,
+\[
+p_\theta(o\mid c,z)=\prod_{i=1}^{M}p_\theta(o_i\mid o_{<i},c,z).
+\]
+The CVAE learns a distribution over a two-dimensional latent vector $z$
+from each complete training mask and uses a standard normal prior for
+generation. The AR baseline supplies the same decoder with the request
+and previous decisions, with the latent input omitted.

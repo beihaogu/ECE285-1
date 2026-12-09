@@ -1,8 +1,9 @@
 ## ECE 285 final project
 
-The consolidated cathode CVAE project, latest report and evidence, data release,
-installation instructions and collaborator tasks are in
-[final_project/README.md](final_project/README.md).
+Start with the [final paper writing packet](final_project/docs/final_submission_20261212/README.md)
+for the draft, author assignments, and evidence. The
+[project overview](final_project/README.md) links to the code, installation
+instructions, and earlier reports.
 
 # ECE/CS 285 HW1: a REYES renderer
 

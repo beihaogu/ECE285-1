@@ -1,0 +1,55 @@
+\documentclass{article}
+\PassOptionsToPackage{numbers,sort&compress}{natbib}
+\usepackage[preprint]{neurips_2025}
+\usepackage[utf8]{inputenc}
+\usepackage[T1]{fontenc}
+\usepackage{amsmath,amssymb,booktabs,tabularx,graphicx,microtype}
+\usepackage[hidelinks]{hyperref}
+\makeatletter
+\renewcommand{\@noticestring}{ECE 285: Deep Generative Models, UC San Diego. Fall 2026. Collaboration draft.}
+\makeatother
+\title{Conditional Generation of Lithium-Vacancy\\Configurations for Cathode Relithiation}
+\author{Ricardo Silva Buarque \quad Beihao Gu \quad Varad Kottawar\\
+University of California San Diego}
+\newcommand{\KL}{D_{\mathrm{KL}}}
+\newcommand{\E}{\mathbb E}
+
+\begin{document}
+\maketitle
+
+\begin{abstract}
+\input{sections/abstract}
+\end{abstract}
+
+\input{sections/introduction}
+\input{sections/data}
+\begin{figure}[t]
+  \centering
+  \includegraphics[width=\linewidth]{figures/workflow.pdf}
+  \caption{Each binary mask maps to a vacancy arrangement in a periodic parent lattice.
+  The feature calculation uses parent-site geometry. Relaxed endpoints supply
+  energy labels for the 24-site benchmark. The generator outputs masks, and an
+  evaluator checks novelty under parent symmetries and membership in the
+  requested energy window. Dots in the schematic represent lithium sites.}
+  \label{fig:workflow}
+\end{figure}
+
+\section{Conditional generation and evaluation}
+\label{sec:methods}
+\input{sections/model_varad}
+\input{sections/evaluation}
+
+\input{sections/results_varad}
+\input{sections/collapse_varad}
+\input{sections/ablations_beihao}
+\input{sections/conclusion}
+
+\paragraph{Code and data availability.}
+Training and evaluation code, compact per-seed results, and development
+energy tables are available in the
+\href{https://github.com/rsilvabuarque/ECE285-1/tree/project/final-paper-20261208/final_project}{project repository}.
+The archive documents reference-specific splits and reproducibility commands.
+
+\bibliographystyle{plainnat}
+\bibliography{references}
+\end{document}

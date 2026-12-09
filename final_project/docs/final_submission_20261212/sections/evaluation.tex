@@ -1,0 +1,30 @@
+\subsection{Evaluation and assessment boundaries}
+For request $c$ with energy interval $I_c$, let $\mathcal G_c(B)$ denote the
+set of canonical orbits encountered in $B$ raw attempts. Let $\mathcal A_c$
+contain eligible, nontraining orbits under that experiment's frozen exclusions.
+Our primary yield is
+\begin{equation}
+Y_c(B)=\frac{\left|\left\{g\in\mathcal G_c(B)\cap\mathcal A_c:
+ e(g)\in I_c\right\}\right|}{B}.
+\label{eq:useful-yield}
+\end{equation}
+Each qualifying orbit counts once per request. Novelty is defined relative to
+the declared training and history exclusions. All attempts contribute to
+$B$, including repeats and proposals outside the eligible set. For the main
+24-site comparison, excluding TRAIN leaves $9{,}856-2{,}048=7{,}808$ eligible
+SEARCH orbits. For the training-size comparison, we exclude the union of both
+training sets.
+
+The standard N24 energy comparison uses nine requests, 512 attempts per request,
+and five matched fit/proposal seeds: 4,608 attempts per fit. The bounded denoiser
+pilot has three fits. Fits ordinarily receive 4,000 updates; longer training and
+other exceptions are explicit ablations. We report fit-level means and sample
+SDs, and paired differences under matched random streams. These SDs include
+fitting and proposal variation; individual masks are not independent fits.
+Novelty, interval error, latent response, and sampling time complement yield.
+Joint energy/order requests are a separate supplemental assessment.
+
+TRAIN alone determines feature scaling, quantiles, probe directions, and
+calibrated latent proposals. The 24-site results use the regularly inspected
+SEARCH development pool and leave the protected TEST partition sealed.
+Reported sampling times measure generation after warmup on matched hardware.

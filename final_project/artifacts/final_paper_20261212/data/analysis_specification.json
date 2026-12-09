@@ -1,0 +1,15 @@
+{
+  "status": "FROZEN_SECONDARY_SENSITIVITY_BEFORE_OUTCOME_ANALYSIS",
+  "created_unix": 1794817497.5797243,
+  "sensitivity_tolerances_meV_cell": [
+    10,
+    25,
+    50,
+    100,
+    200
+  ],
+  "provenance": "Illustrative energy-resolution grid motivated by the prior rank/cutoff sensitivity analysis; not DFT-calibrated uncertainty or selected optimal bins",
+  "definitions": "Absolute distance from shared TRAIN-derived requested energy; distinct novel accepted orbits credited once per full batch; all raw attempted draws remain denominator",
+  "fitting_diagnostics": "Existing validation reconstruction and latent KL versus matched optimizer updates; no new fitting or outcome-based selection",
+  "decisions": "No new proposals or trained parameters depend on these readouts"
+}

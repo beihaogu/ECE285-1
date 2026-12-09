@@ -1,0 +1,63 @@
+{
+  "schema_version": "cathode-energy-bins-v1",
+  "n_sites": 24,
+  "units": "eV/atom",
+  "bin_names": [
+    "low",
+    "middle",
+    "high"
+  ],
+  "quantiles": [
+    0.2,
+    0.8
+  ],
+  "quantile_estimator": "unweighted nearest rank; one-based index ceil(p*m)",
+  "tie_policy": "low: e<=lower; middle: lower<e<=upper; high: e>upper; equal energies never split",
+  "sparse_policy": "retain actual nonempty training bins; unsupported requests fail explicitly; no automatic merging",
+  "fitting_scope": "train rows only, separately within each target count",
+  "compositions": {
+    "12": {
+      "train_rows": 2048,
+      "unique_training_energies": 2048,
+      "edges_eV_atom": [
+        -5.742310811704691,
+        -5.735347456117044
+      ],
+      "lower_quantile_eV_atom": -5.742310811704691,
+      "upper_quantile_eV_atom": -5.735347456117044,
+      "q20_eV_atom": -5.742310811704691,
+      "q80_eV_atom": -5.735347456117044,
+      "bin_counts": {
+        "low": 410,
+        "middle": 1229,
+        "high": 409
+      },
+      "supported_bins": [
+        "low",
+        "middle",
+        "high"
+      ],
+      "empty_bins": [],
+      "support_status": "full",
+      "sparse": false,
+      "coincident_edges": false,
+      "merged_bins": {}
+    }
+  },
+  "provenance": {
+    "teacher": "uma",
+    "teacher_head": "omat",
+    "teacher_checkpoint_name": "UMA-S-1.2.1",
+    "teacher_checkpoint_hashes": {
+      "checkpoints/uma-s-1p2p1.pt": "b2673b85037b075674c25f55c34ffe1ff1e15db924be977b10a184765df0d5ce"
+    },
+    "geometry_protocol": "Frozen UMA-S-1.2.1/omat fixed-cell endpoints, evaluated by the same frozen UMA-S-1.2.1/omat checkpoint",
+    "energy_target": "endpoint",
+    "authoritative_inference_receipt": null,
+    "parent_sha256": "e29715ded0739647f9b3ce7969f68ad5139905ea80b9d90bd4730c8886c6842f",
+    "data_sha256": "42ae7b2b1aebc417924d5a0d79bc347697a7db6cef76a200e5a43b82b647885e",
+    "split_sha256": "a48ff65096fff12bdf1a97755a4040b6b0db3f93ecffc9e3c59b5d9404c3d44c",
+    "training_ids_sha256": "0bf08b54085425426154f1b487a13d4a23f6ff79d6f519191182b1edcc26a400"
+  },
+  "identity": "cb937cfc8053ad8971e84f6eeaef536a7f069b43bccdfd5973906f24d3f31efd"
+}

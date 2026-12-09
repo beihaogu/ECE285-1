@@ -1,0 +1,235 @@
+{
+  "origin": "N24 native-endpoint experiment, 2026-12-08",
+  "campaign_manifest_sha256": "cc9e564eb496f136ba3efcb7c842da2f8c467686ec09cc59956cba943ab05af8",
+  "statistical_integration_receipt_sha256": "c9873542728b91e422a375bb4c483eefd25514f8cc74bc9db08a08d68be68acc",
+  "completion_receipt_sha256": "45d8f4a8e83406d9f1a48969a0702fb71fe1e17cea00e4e2eef645784edcf195",
+  "files": {
+    "scripts/campaign.py": {
+      "sha256": "991bda01ad9e50f534bab40d1f7956b3f998bf2d45519ef407d7b4b3d2dad06e",
+      "provenance": "frozen campaign"
+    },
+    "scripts/calibrated_joint.py": {
+      "sha256": "a8337965a78c19b52825045ff7e15942daacfad11866f0d1d59355d87d7c9a00",
+      "provenance": "frozen campaign"
+    },
+    "scripts/native_core.py": {
+      "sha256": "e421bb918c86d9e270acfee57b5e72f557e1db573894aa64fe87caca5d4b081e",
+      "provenance": "frozen campaign"
+    },
+    "scripts/native_denoiser.py": {
+      "sha256": "edd6e42faec976d426894421ca072efe7870f4dc761b92088ac46e9adeb54102",
+      "provenance": "frozen campaign"
+    },
+    "scripts/native_generation_analysis.py": {
+      "sha256": "18310aa84d35fbd550ec1f1d8e680b80eee2763339377024fb7d582aaa8a5ddf",
+      "provenance": "frozen campaign"
+    },
+    "scripts/native_local.py": {
+      "sha256": "b72612a5a5375c3824677899011ffd4b5ddfb193ce8877c690813c24e58e5d1a",
+      "provenance": "frozen campaign"
+    },
+    "scripts/native_replay.py": {
+      "sha256": "11fe6b33983453c7b6614a210b4350cd5b3db95ad201dcd98232825162930c90",
+      "provenance": "audited replay source amendment and both executed replay receipts"
+    },
+    "scripts/soap_native.py": {
+      "sha256": "e4fe69b5e328fa940b417535962824d0b6179567e0571be1d6f1715edd4fa762",
+      "provenance": "frozen campaign"
+    },
+    "scripts/integrate_results.py": {
+      "sha256": "58fe255187a7dfca62bc4031e5c68ffbf5d5c0470caff9ef8ec31dc64521954a",
+      "provenance": "integration receipt"
+    },
+    "source_project/scripts/energy_aware_20261116/learning/prepare_generator_data.py": {
+      "sha256": "9b961c0d22ffc76b13d366ddca6729d5da1c620933bea8e1f6dc46fb71e2cbf5",
+      "provenance": "frozen campaign"
+    },
+    "source_project/scripts/energy_aware_20261116/learning/run_comparison.py": {
+      "sha256": "317a56bae3d8bb979b125ceace1a613b5085271becf9ee20b22e03285331fab7",
+      "provenance": "frozen campaign"
+    },
+    "source_project/scripts/energy_aware_20261116/learning/analyse_comparison.py": {
+      "sha256": "0a1a4548622e2c554c722cd2b78cb2126026e8def067f44ae11a0e4acc14be5c",
+      "provenance": "frozen campaign"
+    },
+    "source_project/scripts/energy_aware_20261116/learning/latent_intervention.py": {
+      "sha256": "838f5d1c1cc9a5449b3a64e437106ccdd809fb09370c4d18a89079c38d7cf58a",
+      "provenance": "frozen campaign"
+    },
+    "source_project/scripts/energy_aware_20261116/learning/latent_energy_skill.py": {
+      "sha256": "aa230b658ba4f9b61134810050016cfc5bb68136efc66335e198dfb363788438",
+      "provenance": "frozen campaign"
+    },
+    "source_project/scripts/energy_aware_20261116/learning/build_learning_report.py": {
+      "sha256": "424351d2f186c1d759d8b1d5755f0b6897494753416598bca217edf6f974142c",
+      "provenance": "frozen campaign"
+    },
+    "source_project/scripts/energy_aware_20261116/learning/build_latent_intervention_report.py": {
+      "sha256": "eb596ac97255f031707ed3e1ff36809f1e77b520d4aed7b1f8f6a6e66f679285",
+      "provenance": "frozen campaign"
+    },
+    "source_project/scripts/energy_aware_20261116/learning/build_latent_energy_skill_report.py": {
+      "sha256": "aedfd66cfb954d28cb626f1131206197b7f9bbc33c2e260726b83f270a45314d",
+      "provenance": "frozen campaign"
+    },
+    "source_project/scripts/local_latent_20261124/run_fits.py": {
+      "sha256": "89b033becd8d6fac50e676909fefa76bcdfbb0618e16114a2a208f447e88a1a5",
+      "provenance": "frozen campaign"
+    },
+    "source_project/scripts/local_latent_20261124/check_decoder.py": {
+      "sha256": "804ee9d0ce7f7ea4d2b5c7fba67cfa59be159037080eb385b62dd2d26408a074",
+      "provenance": "frozen campaign"
+    },
+    "source_project/scripts/local_latent_20261124/check_remaining_models.py": {
+      "sha256": "350518a535d398572870c8d28f5c0bb9eac1f86a12491557bd82e55ae9a41e26",
+      "provenance": "frozen campaign"
+    },
+    "source_project/scripts/local_latent_20261124/analyse_comparison.py": {
+      "sha256": "c6381810a2a176bb0c0f2d144426bd67190c3a8407f81ad5e0a331b69d3a7e70",
+      "provenance": "frozen campaign"
+    },
+    "source_project/scripts/local_latent_20261124/build_soap_cache.py": {
+      "sha256": "7b815942dd2adeb081dba08408db69607bd35a017ea13dcdd08ca0dda3abe4f5",
+      "provenance": "frozen campaign"
+    },
+    "source_project/scripts/local_latent_20261124/latent_intervention.py": {
+      "sha256": "4187dc04e101d27c439ae07037debd47a4c4b107b0c9b3b100355d6670ff7099",
+      "provenance": "frozen campaign"
+    },
+    "source_project/scripts/local_latent_20261124/layer_plan_readout.py": {
+      "sha256": "2f1a77218f99ced9bddd93b7387d22cedf84f4661243aa639b0c68e8b7838c3e",
+      "provenance": "frozen campaign"
+    },
+    "source_project/scripts/local_latent_20261124/plot_intervention.py": {
+      "sha256": "d894bc284c87abef77692a0a7010aee6500b7266b66e0621bc2fbf2d2088c86a",
+      "provenance": "frozen campaign"
+    },
+    "source_project/scripts/local_latent_20261124/posterior_swap_readout.py": {
+      "sha256": "267523680be8ab49ccc913d47156b863da01758aa997896f35ced5a76f09eb7e",
+      "provenance": "frozen campaign"
+    },
+    "source_project/scripts/local_latent_20261124/remaining_study.py": {
+      "sha256": "846127e53a9cdf7267239a5a39026b6b00fe3ddd66fa0d225464ef41ecb053c6",
+      "provenance": "frozen campaign"
+    },
+    "source_project/scripts/soap_training_20261125/expand_training.py": {
+      "sha256": "e8aff59126eb2448c96ed0e3068898108e46a49b5a76e523b81ab98214c66b6e",
+      "provenance": "frozen campaign"
+    },
+    "source_project/scripts/soap_training_20261125/frozen_prior.py": {
+      "sha256": "991197294396b85fc6e72f0691cc497383345f1ae24003aa81657417e24e76ba",
+      "provenance": "frozen campaign"
+    },
+    "source_project/scripts/soap_training_20261125/joint_order.py": {
+      "sha256": "55489e523cebda5bc097f30e7290957b85d753b363e18e1ea1fad13ca926259e",
+      "provenance": "frozen campaign"
+    },
+    "source_project/scripts/soap_training_20261125/latent_retention.py": {
+      "sha256": "48a36bc050697ca5cffed91dbef040cef8ea6fb74c6004666cbd8ed289580500",
+      "provenance": "frozen campaign"
+    },
+    "source_project/scripts/soap_training_20261125/scoring.py": {
+      "sha256": "3058ae98087ae5bd69d22d263b1c3b144f3bb5825c4d8d2406b4b3d88fd873a3",
+      "provenance": "frozen campaign"
+    },
+    "source_project/scripts/soap_training_20261125/study.py": {
+      "sha256": "e44382d66293efc2847a6edc8b1fb86c7b47ceeb1761342ec13ce8ad37a600a1",
+      "provenance": "frozen campaign"
+    },
+    "source_project/denoising_scripts/denoiser.py": {
+      "sha256": "03677e281d9ad1c08674c2c2eaf6341fa68b391475fcdd3e9e1d553ea22e4066",
+      "provenance": "frozen campaign"
+    },
+    "source_project/denoising_scripts/score_denoiser.py": {
+      "sha256": "777d1257fef659c7d6cd01c95cfa184075c0c2f78f378cd26e69cd62827393f4",
+      "provenance": "frozen campaign"
+    },
+    "source_project/src/cathode_cvae/conditions.py": {
+      "sha256": "5a381fb4f211fb15505257c7d8fee0895ef96d3efeb4aff7055666ea4269f3a5",
+      "provenance": "frozen campaign"
+    },
+    "source_project/src/cathode_cvae/continuous_energy.py": {
+      "sha256": "9b01e6021bdb90aa932f27f57e3b47f00cb1eff855e7b2417939858b9d7fabc7",
+      "provenance": "frozen campaign"
+    },
+    "source_project/src/cathode_cvae/learning/coarse_layer_model.py": {
+      "sha256": "87d3e8ba3898f043a21dbe983b2f2bf452bec6af9e857af4a8732696c9aa51ef",
+      "provenance": "frozen campaign"
+    },
+    "source_project/src/cathode_cvae/learning/explicit_layer_condition.py": {
+      "sha256": "ed7923b5a2fec0d944dc641745904789f34b20657c337db5d2f06d414a664913",
+      "provenance": "frozen campaign"
+    },
+    "source_project/src/cathode_cvae/learning/generate_mask.py": {
+      "sha256": "14e4935f6a394f15783a33e690c653088b1e7947a90d01ab5552ca3ad15cd097",
+      "provenance": "frozen campaign"
+    },
+    "source_project/src/cathode_cvae/learning/graph_model.py": {
+      "sha256": "169b6a9fef25a0928ea21d98a7e9cbf2cf0ed38b508b6be9d29f37fd95917fdb",
+      "provenance": "frozen campaign"
+    },
+    "source_project/src/cathode_cvae/learning/label_lineage.py": {
+      "sha256": "7235c0fae3b3503aa874e9d02adf327611c6114e153488d2ff117f61c7f1e8d9",
+      "provenance": "frozen campaign"
+    },
+    "source_project/src/cathode_cvae/learning/models.py": {
+      "sha256": "e1eb2753be9dc1564ff6c28ccbd988380ef6ed773f6b8893d50cd5d4a8c18dc1",
+      "provenance": "frozen campaign"
+    },
+    "source_project/src/cathode_cvae/learning/physical_auxiliary.py": {
+      "sha256": "a8f88c362f7612d614dea4b34d33ea80baf06092840d86b7c37ee430f3ef0d1f",
+      "provenance": "frozen campaign"
+    },
+    "source_project/src/cathode_cvae/learning/soap_graph_encoder.py": {
+      "sha256": "c8cabdf45cde830c009721e326101b268453a45ab39002bc173bcc6054c487e9",
+      "provenance": "frozen campaign"
+    },
+    "source_project/src/cathode_cvae/learning/train_mask.py": {
+      "sha256": "9d2d47eb7be18e9ee4a3eab6c697cfe405687af9499d8d5d62f5f3881b3dfa32",
+      "provenance": "frozen campaign"
+    }
+  },
+  "reused_package_files": {
+    "src/cathode_cvae/__init__.py": "519f29358acda01aef4e3743672526f426ddc611fa7e0df06572922148e9b402",
+    "src/cathode_cvae/acquisition.py": "d8588b4d3360785fc6211de1fa9f7a91c1b4e084bafea3192317deaf68bbf8ad",
+    "src/cathode_cvae/acquisition_generate.py": "07d44571ca2617e99dccd387adbff573787b4c04a7fc8c77e87e42678d84054b",
+    "src/cathode_cvae/adaptive_iteration.py": "45180b678311e780470845e858e67f64ac705b46d906d312c3f40fddd05fbdb4",
+    "src/cathode_cvae/adaptive_oracle.py": "560840cfd6048818f9919d130b117d5c381833482e1e666373392aef52e52b02",
+    "src/cathode_cvae/angular_context.py": "3f00a2f7652ffd5586a7b7ba877ad5b3a062b10701ce7e9a3e32998614f9d7db",
+    "src/cathode_cvae/artifact_fetch.py": "97af7db046be632929d8b61ee843212f9614053af934071a381a7b603a3ad154",
+    "src/cathode_cvae/cli.py": "d97a0cb862677703982a748b256a977c991232e48dbbf9cdc02edf6391662029",
+    "src/cathode_cvae/condition_evaluation.py": "6ebf82854080ee5406fe83baba51848ff18d56967e592ebb6ee5e82106711634",
+    "src/cathode_cvae/data.py": "db29513f59f6cb5b738fa121b83a6141bf3a7a313a8c1b04e72a598efe752101",
+    "src/cathode_cvae/descriptor.py": "2ef6946e251ff16cd653e9eee534e143df2ee25ba2f891b134837e9c1d71c234",
+    "src/cathode_cvae/directional_context.py": "c03c3e233a2c97c380ff089da0466aee5b2a377a8a40dc31da5e9e39a8527912",
+    "src/cathode_cvae/entropy.py": "5f5fc8847468c814f2e5b489b52ef93e1eb0516e04b2d48b68db2817c887e40b",
+    "src/cathode_cvae/evaluation.py": "4e73e6bf96d00e59df0a5352234483cfa13980ae3b24c4199f1123699c94face",
+    "src/cathode_cvae/fixed_seed_mutation.py": "83be8db928f94302b594db8ec59b72181b5680ef4e3e1e06049e065dfe8c1d68",
+    "src/cathode_cvae/geometry_evaluation.py": "7e15d74a0f014dfd2e0b0e1fbd5c5e7f866d36ba3c4bd1a95fddc02e995eaaf9",
+    "src/cathode_cvae/graph.py": "8f03dbf9ac7e246a9e43284ed384602df4f2181ecc353abe312dea1f29656ebc",
+    "src/cathode_cvae/iterative_acquisition.py": "9721fca8e22554862d5518766dbcc17088c1e1dc76d74e9a8e6b4755b3ea28b0",
+    "src/cathode_cvae/iterative_assessment.py": "7b80f6563278146fff2cb2ac823047d0fc0d7104d189a13f87cc1fbdba361276",
+    "src/cathode_cvae/iterative_boundary.py": "4e15cd2b46b11d79d3097bfbf3e537f3ee2cefc5eb623935f681fa89447e1079",
+    "src/cathode_cvae/iterative_comparison.py": "562bf53ef9e8fac531813a2fa4e80bd36c9c9e45a5a444d4e7c904ce180f5d6c",
+    "src/cathode_cvae/iterative_next_boundary.py": "b6c5bee6e3a0ccbae89f1bfb8ce31212d8725dc8c82e11fb8d68a08cf7ee25de",
+    "src/cathode_cvae/learning/__init__.py": "b7c0b2bed0b5884af2c88aa2e8c3603d76f586bedb14f98d83d4425285a15d18",
+    "src/cathode_cvae/learning/edit_model.py": "b6f7802ccf6b5ef456adb53df10249cc6276ebc5bdcb03ee74c308cb584130c3",
+    "src/cathode_cvae/learning/generate_edit.py": "62931ba0856468c4cab4417b4ea4aec266daf55cf2dd240a2f30c7c3d0a82bc1",
+    "src/cathode_cvae/learning/generate_geometry.py": "8b34c7e1173381fd3453e132bf8abf6590fb77dea91366c0d455f1db39d4c69a",
+    "src/cathode_cvae/learning/geometry_model.py": "42cdcc49641269768619492f29f0fa10204e1f7159dca16e99827797ce6d4f5e",
+    "src/cathode_cvae/learning/runtime.py": "5fac3b035e0a9209db75543e067d69871a69898231e04f84387c29d31ca110d9",
+    "src/cathode_cvae/learning/schedules.py": "68e3c4c726148d26618862aab255722c7ef8e0d34bace61d56ac7abdcc75a783",
+    "src/cathode_cvae/learning/train_edit.py": "50556a57271f7ca686c00690698f8b21bf254fac0d2984d000640f138312ff31",
+    "src/cathode_cvae/learning/train_geometry.py": "72bcf24aca6defa7155dac47f1fa39cb542de9d1202cb28687fe7d66f4c00eae",
+    "src/cathode_cvae/mlip/__init__.py": "3d1adebaf980d984a4b8076944d0bb0cbeb3a71b23494ba3a11f0351ad2b1968",
+    "src/cathode_cvae/mlip/calculators.py": "4be85892a4f7dd3c023797b0823a0c4525a9bab61af8f731af63a2aec51aae84",
+    "src/cathode_cvae/mlip/checkpoints.py": "de08fc21da8cc40b25fdd92e21767d8e8feb7aa5d4e67c1bb89ff229fa6c1b8f",
+    "src/cathode_cvae/mlip/cli.py": "81c857c244aa9c7ec595f2dbc206a300fcea6addb6f0c831c90ed8c4e3181387",
+    "src/cathode_cvae/mlip/registry.py": "5d071134323e264632a96750bed6c3d3ad57725cb4b1fe75c53691607d7b852d",
+    "src/cathode_cvae/oracle_queue.py": "ed6aeef523894f6a2a0c1c975828afbab0780d20b57d0a08c2f0dab19cae15cf",
+    "src/cathode_cvae/parent_spec.py": "1f337e9f383862f389834d9521428e2158cadbb20d66d08d481a9341dd633f30",
+    "src/cathode_cvae/pool_scoring.py": "03eaf1c036ad22cdab687fbd25aeec64883fa1993549ed2c8f8a31cacfb84b13",
+    "src/cathode_cvae/runtime.py": "88a68dcb56c4284cabb1fcf5dd0365981668a7af6a53be28e400aea03d04eee7",
+    "src/cathode_cvae/smooth_angular_context.py": "630769318f3644f248d9ed9f81d65febbbcae3398f60b8a0080614f18f9bfa20"
+  }
+}

@@ -1,0 +1,996 @@
+{
+  "files": {
+    "data/analysis_specification.json": {
+      "bytes": 783,
+      "sha256": "80be3daec13b9d35f751b7ec96b03a254f6fd59d1931bcc1164a6c4cb8080dd9",
+      "sources": [
+        {
+          "path": "final_project/runs/energy_aware_20261116/learning/analysis_specification.json",
+          "sha256": "80be3daec13b9d35f751b7ec96b03a254f6fd59d1931bcc1164a6c4cb8080dd9"
+        }
+      ],
+      "transformation": "Copied byte for byte"
+    },
+    "data/mace/SEARCH_reference.npz": {
+      "bytes": 103530,
+      "sha256": "e1c5efc2553cc03d839d0689c12edb3fb2829d64827f33a1f4f1657ff10ae442",
+      "sources": [
+        {
+          "path": "runs/native_endpoints_20261208/mace/core/SEARCH_reference.npz",
+          "sha256": "e1c5efc2553cc03d839d0689c12edb3fb2829d64827f33a1f4f1657ff10ae442"
+        }
+      ],
+      "transformation": "Copied byte for byte"
+    },
+    "data/mace/VAL_reference.npz": {
+      "bytes": 3896,
+      "sha256": "ef13cd099dcc9f5d8479bec6afab94ce454ce1e88c94e2e50f045f6ffc397439",
+      "sources": [
+        {
+          "path": "runs/native_endpoints_20261208/mace/core/VAL_reference.npz",
+          "sha256": "ef13cd099dcc9f5d8479bec6afab94ce454ce1e88c94e2e50f045f6ffc397439"
+        }
+      ],
+      "transformation": "Copied byte for byte"
+    },
+    "data/mace/condition_schema.json": {
+      "bytes": 2164,
+      "sha256": "b3b3047626caa846f44f54c1b47f96e078028ddd2942478b2849b4f5c0b1b044",
+      "sources": [
+        {
+          "path": "runs/native_endpoints_20261208/mace/core/fits/AR_multibin/2026111601/condition_schema.json",
+          "sha256": "b3b3047626caa846f44f54c1b47f96e078028ddd2942478b2849b4f5c0b1b044"
+        }
+      ],
+      "transformation": "Copied byte for byte"
+    },
+    "data/mace/continuous_reference.json": {
+      "bytes": 102897,
+      "sha256": "967c377048c2a089cfa98fd278c9a2c70edb7aa4604d03b45409d520fc6dd3ea",
+      "sources": [
+        {
+          "path": "runs/native_endpoints_20261208/mace/core/continuous_reference.json",
+          "sha256": "967c377048c2a089cfa98fd278c9a2c70edb7aa4604d03b45409d520fc6dd3ea"
+        }
+      ],
+      "transformation": "Copied byte for byte"
+    },
+    "data/mace/layer_order_reference.json": {
+      "bytes": 2510,
+      "sha256": "ed51bccdb9602ef4565531545157033e419570b4032ee598e33830d516b42b8a",
+      "sources": [
+        {
+          "path": "runs/native_endpoints_20261208/mace/soap/followup/layer_order_reference.json",
+          "sha256": "ed51bccdb9602ef4565531545157033e419570b4032ee598e33830d516b42b8a"
+        }
+      ],
+      "transformation": "Copied byte for byte"
+    },
+    "data/mace/learning.npz": {
+      "bytes": 24347,
+      "sha256": "cd7cdb2cb87bc1bb0a8b979ee042fefef879c2eb4ad5005c8f195e84e9a7adf1",
+      "sources": [
+        {
+          "path": "runs/native_endpoints_20261208/mace/core/learning.npz",
+          "sha256": "cd7cdb2cb87bc1bb0a8b979ee042fefef879c2eb4ad5005c8f195e84e9a7adf1"
+        }
+      ],
+      "transformation": "Copied byte for byte"
+    },
+    "data/mace/requests.json": {
+      "bytes": 2404,
+      "sha256": "66493c3f0fa62d5ceae336edfe624149dfdfd60b72c78cf15467688b53f542bd",
+      "sources": [
+        {
+          "path": "runs/native_endpoints_20261208/mace/core/requests.json",
+          "sha256": "66493c3f0fa62d5ceae336edfe624149dfdfd60b72c78cf15467688b53f542bd"
+        }
+      ],
+      "transformation": "Copied byte for byte"
+    },
+    "data/mixed/SEARCH_reference.npz": {
+      "bytes": 140588,
+      "sha256": "65780a30c5f5f8f92107cc8345d9005994c5f7d3e321e81ea72e5955e49fcf5f",
+      "sources": [
+        {
+          "path": "final_project/runs/enumerable_20261114/coupled/analysis/core/evaluator_SEARCH_reference.npz",
+          "sha256": "65780a30c5f5f8f92107cc8345d9005994c5f7d3e321e81ea72e5955e49fcf5f"
+        }
+      ],
+      "transformation": "Copied byte for byte"
+    },
+    "data/mixed/VAL_reference.npz": {
+      "bytes": 4345,
+      "sha256": "c6ad5b7c91575b84b4ad77606b01ff1d02bef4b5aaaec03a5519e2571120f3ce",
+      "sources": [
+        {
+          "path": "final_project/runs/energy_aware_20261116/learning/learning.npz",
+          "sha256": "3b773b5543dec0b1938278524cee302639899aedac9af5707e1a83d858edf767"
+        },
+        {
+          "path": "runs/native_endpoints_20261208/uma/core/VAL_reference.npz",
+          "sha256": "c522e26b016a0c66b010feaa28f96ebd4bce756d45aa5589ac4ebe7c0472c164"
+        },
+        {
+          "path": "final_project/runs/enumerable_20261114/coupled/roles/roles.npz",
+          "sha256": "31f8ffed3f614be1dd353ed5375918cb400243daba30f288bee8d728cf2d041f"
+        }
+      ],
+      "transformation": "Joined mixed learning VAL energy with the validated VAL identities; restored eV/cell by multiplying by 84"
+    },
+    "data/mixed/condition_schema.json": {
+      "bytes": 2142,
+      "sha256": "93332c63231bd416c584f06fde7f11c7d752e59f8f788d014ec098130ce7def2",
+      "sources": [
+        {
+          "path": "final_project/runs/energy_aware_20261116/learning/fits/AR_multibin/2026111601/condition_schema.json",
+          "sha256": "93332c63231bd416c584f06fde7f11c7d752e59f8f788d014ec098130ce7def2"
+        }
+      ],
+      "transformation": "Copied byte for byte"
+    },
+    "data/mixed/continuous_reference.json": {
+      "bytes": 107641,
+      "sha256": "debcb6769698524fff9d32c734ffd6d4ed161a2bffa571e240ab6da74e7113b8",
+      "sources": [
+        {
+          "path": "final_project/runs/energy_aware_20261116/learning/continuous_reference.json",
+          "sha256": "debcb6769698524fff9d32c734ffd6d4ed161a2bffa571e240ab6da74e7113b8"
+        }
+      ],
+      "transformation": "Copied byte for byte"
+    },
+    "data/mixed/layer_order_reference.json": {
+      "bytes": 2514,
+      "sha256": "181e2c59e489b161a9ab909272b792c4d5d08d6139582a90ce79d9444763209e",
+      "sources": [
+        {
+          "path": "final_project/runs/soap_training_20261125/layer_order_reference.json",
+          "sha256": "181e2c59e489b161a9ab909272b792c4d5d08d6139582a90ce79d9444763209e"
+        }
+      ],
+      "transformation": "Copied byte for byte"
+    },
+    "data/mixed/learning.npz": {
+      "bytes": 31738,
+      "sha256": "3b773b5543dec0b1938278524cee302639899aedac9af5707e1a83d858edf767",
+      "sources": [
+        {
+          "path": "final_project/runs/energy_aware_20261116/learning/learning.npz",
+          "sha256": "3b773b5543dec0b1938278524cee302639899aedac9af5707e1a83d858edf767"
+        }
+      ],
+      "transformation": "Copied byte for byte"
+    },
+    "data/mixed/requests.json": {
+      "bytes": 2409,
+      "sha256": "4bce04df31f4655e4ac080f65644ed3dea492137391176574dddd2d579b98e6d",
+      "sources": [
+        {
+          "path": "final_project/runs/energy_aware_20261116/learning/requests.json",
+          "sha256": "4bce04df31f4655e4ac080f65644ed3dea492137391176574dddd2d579b98e6d"
+        }
+      ],
+      "transformation": "Copied byte for byte"
+    },
+    "data/parent.npz": {
+      "bytes": 17037,
+      "sha256": "e29715ded0739647f9b3ce7969f68ad5139905ea80b9d90bd4730c8886c6842f",
+      "sources": [
+        {
+          "path": "final_project/runs/enumerable_20261114/reference/input24/parent.npz",
+          "sha256": "e29715ded0739647f9b3ce7969f68ad5139905ea80b9d90bd4730c8886c6842f"
+        }
+      ],
+      "transformation": "Copied byte for byte"
+    },
+    "data/uma/SEARCH_reference.npz": {
+      "bytes": 140602,
+      "sha256": "ebcc0376b6a6305250d00f0e30bf8366da2b2805150aad18368763699d085bb4",
+      "sources": [
+        {
+          "path": "runs/native_endpoints_20261208/uma/core/SEARCH_reference.npz",
+          "sha256": "ebcc0376b6a6305250d00f0e30bf8366da2b2805150aad18368763699d085bb4"
+        }
+      ],
+      "transformation": "Copied byte for byte"
+    },
+    "data/uma/VAL_reference.npz": {
+      "bytes": 4352,
+      "sha256": "c522e26b016a0c66b010feaa28f96ebd4bce756d45aa5589ac4ebe7c0472c164",
+      "sources": [
+        {
+          "path": "runs/native_endpoints_20261208/uma/core/VAL_reference.npz",
+          "sha256": "c522e26b016a0c66b010feaa28f96ebd4bce756d45aa5589ac4ebe7c0472c164"
+        }
+      ],
+      "transformation": "Copied byte for byte"
+    },
+    "data/uma/condition_schema.json": {
+      "bytes": 2168,
+      "sha256": "6da235e8149a1a575fb12db76c6a84756b94c523c8fbd4bfd695b0e0cde589d1",
+      "sources": [
+        {
+          "path": "runs/native_endpoints_20261208/uma/core/fits/AR_multibin/2026111601/condition_schema.json",
+          "sha256": "6da235e8149a1a575fb12db76c6a84756b94c523c8fbd4bfd695b0e0cde589d1"
+        }
+      ],
+      "transformation": "Copied byte for byte"
+    },
+    "data/uma/continuous_reference.json": {
+      "bytes": 107568,
+      "sha256": "c0178d2447694e2bb3c91da2c8d5cb3d3f122b320b047d790f37f6511e0d31ed",
+      "sources": [
+        {
+          "path": "runs/native_endpoints_20261208/uma/core/continuous_reference.json",
+          "sha256": "c0178d2447694e2bb3c91da2c8d5cb3d3f122b320b047d790f37f6511e0d31ed"
+        }
+      ],
+      "transformation": "Copied byte for byte"
+    },
+    "data/uma/layer_order_reference.json": {
+      "bytes": 2513,
+      "sha256": "1225153a2794527493fdcb4a5adb83c85a9b62ebb3b0696253c40d30c77d30d7",
+      "sources": [
+        {
+          "path": "runs/native_endpoints_20261208/uma/soap/followup/layer_order_reference.json",
+          "sha256": "1225153a2794527493fdcb4a5adb83c85a9b62ebb3b0696253c40d30c77d30d7"
+        }
+      ],
+      "transformation": "Copied byte for byte"
+    },
+    "data/uma/learning.npz": {
+      "bytes": 31739,
+      "sha256": "42ae7b2b1aebc417924d5a0d79bc347697a7db6cef76a200e5a43b82b647885e",
+      "sources": [
+        {
+          "path": "runs/native_endpoints_20261208/uma/core/learning.npz",
+          "sha256": "42ae7b2b1aebc417924d5a0d79bc347697a7db6cef76a200e5a43b82b647885e"
+        }
+      ],
+      "transformation": "Copied byte for byte"
+    },
+    "data/uma/requests.json": {
+      "bytes": 2405,
+      "sha256": "d77ce3ee56d64deb5f2105a093709562ca41f8e7660034a59e9f5858c916d716",
+      "sources": [
+        {
+          "path": "runs/native_endpoints_20261208/uma/core/requests.json",
+          "sha256": "d77ce3ee56d64deb5f2105a093709562ca41f8e7660034a59e9f5858c916d716"
+        }
+      ],
+      "transformation": "Copied byte for byte"
+    },
+    "figures/n24_mixed_control_response.pdf": {
+      "bytes": 21176,
+      "sha256": "813628710c73ef5cd130c5747f2f80feb692682219a3b9af6c5ec50d889d6564",
+      "sources": [
+        {
+          "path": "final_project/runs/energy_aware_20261116/learning/analysis/continuous_control_response.pdf",
+          "sha256": "813628710c73ef5cd130c5747f2f80feb692682219a3b9af6c5ec50d889d6564"
+        }
+      ],
+      "transformation": "Copied byte for byte"
+    },
+    "figures/n24_native_endpoint_comparison.pdf": {
+      "bytes": 31903,
+      "sha256": "0dbd09c46807afbe9844ba4c69dc656971e0af90519238791f6f8838870d1fdc",
+      "sources": [
+        {
+          "path": "runs/native_endpoints_20261208/analysis/native_endpoint_comparison.pdf",
+          "sha256": "0dbd09c46807afbe9844ba4c69dc656971e0af90519238791f6f8838870d1fdc"
+        }
+      ],
+      "transformation": "Copied byte for byte"
+    },
+    "figures/n48_anchored_vacancy_pair_control.pdf": {
+      "bytes": 34474,
+      "sha256": "f3bb0ec70eff5e59170c46d38c323642562aba6ab9b91ef0063826b153ea378e",
+      "sources": [
+        {
+          "path": "final_project/runs/enumerable_20261114/latent/confirmation/analysis_descriptors/physical_control.pdf",
+          "sha256": "f3bb0ec70eff5e59170c46d38c323642562aba6ab9b91ef0063826b153ea378e"
+        }
+      ],
+      "transformation": "Copied byte for byte"
+    },
+    "results/n24/archive/dec1_denoiser/paired_contrasts.csv": {
+      "bytes": 4510,
+      "sha256": "42ec553c5645454ae0d28aa494c54661b180bb58c82b2e8f642e5cfe727f894c",
+      "sources": [
+        {
+          "path": "final_project/runs/denoising_joint_20261201/denoiser_analysis/paired_contrasts.csv",
+          "sha256": "42ec553c5645454ae0d28aa494c54661b180bb58c82b2e8f642e5cfe727f894c"
+        }
+      ],
+      "transformation": "Copied byte for byte"
+    },
+    "results/n24/archive/dec1_denoiser/per_fit.csv": {
+      "bytes": 3512,
+      "sha256": "0597067cd340785f8b10a02eb6a427eeb96d631b6856e7983be45503ab63d008",
+      "sources": [
+        {
+          "path": "final_project/runs/denoising_joint_20261201/denoiser_analysis/per_fit.csv",
+          "sha256": "0597067cd340785f8b10a02eb6a427eeb96d631b6856e7983be45503ab63d008"
+        }
+      ],
+      "transformation": "Copied byte for byte"
+    },
+    "results/n24/archive/dec1_joint/fit_summary.csv": {
+      "bytes": 4509,
+      "sha256": "d9982887d9e3348e02b9ec01a634d213c6731d03bce3cfac15894bdf019af665",
+      "sources": [
+        {
+          "path": "final_project/runs/denoising_joint_20261201/joint/fit_summary.csv",
+          "sha256": "d9982887d9e3348e02b9ec01a634d213c6731d03bce3cfac15894bdf019af665"
+        }
+      ],
+      "transformation": "Copied byte for byte"
+    },
+    "results/n24/archive/dec1_joint/paired_model_comparison.csv": {
+      "bytes": 3719,
+      "sha256": "4f4cc375b0b195d63308333c430d48f95440a3fa4bd5005e7e33f47e70bd79cf",
+      "sources": [
+        {
+          "path": "final_project/runs/denoising_joint_20261201/joint/paired_model_comparison.csv",
+          "sha256": "4f4cc375b0b195d63308333c430d48f95440a3fa4bd5005e7e33f47e70bd79cf"
+        }
+      ],
+      "transformation": "Copied byte for byte"
+    },
+    "results/n24/archive/dec1_joint/per_request.csv": {
+      "bytes": 33685,
+      "sha256": "13839147b80b909e2ecdadfb04bf74c3fc35e569f800ec2aa24f50012314f04d",
+      "sources": [
+        {
+          "path": "final_project/runs/denoising_joint_20261201/joint/per_request.csv",
+          "sha256": "13839147b80b909e2ecdadfb04bf74c3fc35e569f800ec2aa24f50012314f04d"
+        }
+      ],
+      "transformation": "Copied byte for byte"
+    },
+    "results/n24/archive/nov16_latent_ablation/per_fit_metrics.csv": {
+      "bytes": 4121,
+      "sha256": "445f2265add919a3c91a0c8d7d62c881043cf4ed9337b8dd18104a77c84e5247",
+      "sources": [
+        {
+          "path": "final_project/runs/energy_aware_20261116/learning/latent_intervention/per_fit_metrics.csv",
+          "sha256": "445f2265add919a3c91a0c8d7d62c881043cf4ed9337b8dd18104a77c84e5247"
+        }
+      ],
+      "transformation": "Copied byte for byte"
+    },
+    "results/n24/archive/nov16_latent_ablation/summary.csv": {
+      "bytes": 2867,
+      "sha256": "81da414e88eafc315255ee915c07d91aa638db11789b7274ea3970a036172443",
+      "sources": [
+        {
+          "path": "final_project/runs/energy_aware_20261116/learning/latent_intervention/summary.csv",
+          "sha256": "81da414e88eafc315255ee915c07d91aa638db11789b7274ea3970a036172443"
+        }
+      ],
+      "transformation": "Copied byte for byte"
+    },
+    "results/n24/archive/nov24_hierarchy/paired_contrasts.csv": {
+      "bytes": 6017,
+      "sha256": "3f6b0ae62bb4950f3e676d2f8d9126fc57cdc21f65205fc3b2a6da68cc9bdb95",
+      "sources": [
+        {
+          "path": "final_project/runs/hierarchical_soap_20261124/analysis/paired_contrasts.csv",
+          "sha256": "3f6b0ae62bb4950f3e676d2f8d9126fc57cdc21f65205fc3b2a6da68cc9bdb95"
+        }
+      ],
+      "transformation": "Copied byte for byte"
+    },
+    "results/n24/archive/nov24_hierarchy/per_fit_metrics.csv": {
+      "bytes": 4975,
+      "sha256": "276e43e95d68a07b65709a3cda84bdca714fb8fdad1a2177fd6104784231cb73",
+      "sources": [
+        {
+          "path": "final_project/runs/hierarchical_soap_20261124/analysis/per_fit_metrics.csv",
+          "sha256": "276e43e95d68a07b65709a3cda84bdca714fb8fdad1a2177fd6104784231cb73"
+        }
+      ],
+      "transformation": "Copied byte for byte"
+    },
+    "results/n24/archive/nov24_latent/paired_per_fit.csv": {
+      "bytes": 10108,
+      "sha256": "9899e12bf8dd6f8c812a14940e2b6dac735e6284ee27788d43c67f31e2de6165",
+      "sources": [
+        {
+          "path": "final_project/runs/hierarchical_soap_20261124/interventions/paired_per_fit.csv",
+          "sha256": "9899e12bf8dd6f8c812a14940e2b6dac735e6284ee27788d43c67f31e2de6165"
+        }
+      ],
+      "transformation": "Copied byte for byte"
+    },
+    "results/n24/archive/nov24_latent/paired_summary.csv": {
+      "bytes": 4395,
+      "sha256": "7a564ec472cd3db95618b1aef5707b7f4f656735624930718232932d627bbec0",
+      "sources": [
+        {
+          "path": "final_project/runs/hierarchical_soap_20261124/interventions/paired_summary.csv",
+          "sha256": "7a564ec472cd3db95618b1aef5707b7f4f656735624930718232932d627bbec0"
+        }
+      ],
+      "transformation": "Copied byte for byte"
+    },
+    "results/n24/archive/nov24_local/paired_contrasts.csv": {
+      "bytes": 5243,
+      "sha256": "c1e327273344b8595fc45e7287a7d04289ff94e0fc4f2dc5b2213aeafef124de",
+      "sources": [
+        {
+          "path": "final_project/runs/local_latent_20261124/analysis_free_nats/paired_contrasts.csv",
+          "sha256": "c1e327273344b8595fc45e7287a7d04289ff94e0fc4f2dc5b2213aeafef124de"
+        }
+      ],
+      "transformation": "Copied byte for byte"
+    },
+    "results/n24/archive/nov24_local/per_fit_metrics.csv": {
+      "bytes": 4961,
+      "sha256": "56123acec6a13b16e00491052482da9ce65a1ec6b81fc012cabd8789b2595b3e",
+      "sources": [
+        {
+          "path": "final_project/runs/local_latent_20261124/analysis_free_nats/per_fit_metrics.csv",
+          "sha256": "56123acec6a13b16e00491052482da9ce65a1ec6b81fc012cabd8789b2595b3e"
+        }
+      ],
+      "transformation": "Copied byte for byte"
+    },
+    "results/n24/archive/nov24_posterior_swap/per_fit.csv": {
+      "bytes": 2066,
+      "sha256": "f6a06494baba04063c22d67b7ae7a37be4c8cd1f7c3d08342527f9ec9085c650",
+      "sources": [
+        {
+          "path": "final_project/runs/hierarchical_soap_20261124/posterior_swap/per_fit.csv",
+          "sha256": "f6a06494baba04063c22d67b7ae7a37be4c8cd1f7c3d08342527f9ec9085c650"
+        }
+      ],
+      "transformation": "Copied byte for byte"
+    },
+    "results/n24/archive/nov25_order/ordering_per_fit.csv": {
+      "bytes": 20823,
+      "sha256": "562d739d79c0281f15e379933895dfc190751ac0b299ccbdf9252f774ce35609",
+      "sources": [
+        {
+          "path": "final_project/runs/soap_training_20261125/frozen_prior/ordering_per_fit.csv",
+          "sha256": "562d739d79c0281f15e379933895dfc190751ac0b299ccbdf9252f774ce35609"
+        }
+      ],
+      "transformation": "Copied byte for byte"
+    },
+    "results/n24/archive/nov25_soap/common_size_per_fit.csv": {
+      "bytes": 1725,
+      "sha256": "e87a9228d20d9c8e938368199c49f9f2ec2620354d2c36d1a465c8406e672349",
+      "sources": [
+        {
+          "path": "final_project/runs/soap_training_20261125/scoring/common_size_per_fit.csv",
+          "sha256": "e87a9228d20d9c8e938368199c49f9f2ec2620354d2c36d1a465c8406e672349"
+        }
+      ],
+      "transformation": "Copied byte for byte"
+    },
+    "results/n24/archive/nov25_soap/paired_contrasts.csv": {
+      "bytes": 7991,
+      "sha256": "1c54ac90e2a0fbafa473ab90247c8ba1da8c2e7c43ef8465bcefabc8852742ad",
+      "sources": [
+        {
+          "path": "final_project/runs/soap_training_20261125/scoring/paired_contrasts.csv",
+          "sha256": "1c54ac90e2a0fbafa473ab90247c8ba1da8c2e7c43ef8465bcefabc8852742ad"
+        }
+      ],
+      "transformation": "Copied byte for byte"
+    },
+    "results/n24/archive/nov25_soap/per_fit_metrics.csv": {
+      "bytes": 6834,
+      "sha256": "9e713010aaf4abafe171bfd9b25f1ac4bffab1082dab118cf5cc7a3a9b77abd4",
+      "sources": [
+        {
+          "path": "final_project/runs/soap_training_20261125/scoring/per_fit_metrics.csv",
+          "sha256": "9e713010aaf4abafe171bfd9b25f1ac4bffab1082dab118cf5cc7a3a9b77abd4"
+        }
+      ],
+      "transformation": "Copied byte for byte"
+    },
+    "results/n24/archive/nov25_soap/prior_per_fit_metrics.csv": {
+      "bytes": 2372,
+      "sha256": "763555eaa831f85380aebb232dede1ffa017214c603a474fa7c7c2cc317476ac",
+      "sources": [
+        {
+          "path": "final_project/runs/soap_training_20261125/scoring/prior_per_fit_metrics.csv",
+          "sha256": "763555eaa831f85380aebb232dede1ffa017214c603a474fa7c7c2cc317476ac"
+        }
+      ],
+      "transformation": "Copied byte for byte"
+    },
+    "results/n24/independent_core_audit.md": {
+      "bytes": 3075,
+      "sha256": "4b3faf5d794435bf02807c630b5776dfeb3d8b2d835fb3d3b12a7201b55a8e79",
+      "sources": [
+        {
+          "path": "runs/native_endpoints_20261208/receipts/independent_core_audit.md",
+          "sha256": "4b3faf5d794435bf02807c630b5776dfeb3d8b2d835fb3d3b12a7201b55a8e79"
+        }
+      ],
+      "transformation": "Copied byte for byte"
+    },
+    "results/n24/mace/core_energy_resolution.csv": {
+      "bytes": 13256,
+      "sha256": "fe09e36f342207999944b68bfe7e010f4d09c029d5a7877597133059db01ec9c",
+      "sources": [
+        {
+          "path": "runs/native_endpoints_20261208/mace/core/analysis/energy_resolution_sweep.csv",
+          "sha256": "fe09e36f342207999944b68bfe7e010f4d09c029d5a7877597133059db01ec9c"
+        }
+      ],
+      "transformation": "Copied byte for byte"
+    },
+    "results/n24/mace/core_latent_diagnostics.csv": {
+      "bytes": 2260,
+      "sha256": "6ae5944c576847b6b642357cca3213aa070262c804288ad0a5abeb5a42bcc2db",
+      "sources": [
+        {
+          "path": "runs/native_endpoints_20261208/mace/core/analysis/latent_diagnostics.csv",
+          "sha256": "6ae5944c576847b6b642357cca3213aa070262c804288ad0a5abeb5a42bcc2db"
+        }
+      ],
+      "transformation": "Copied byte for byte"
+    },
+    "results/n24/mace/core_method_summary.csv": {
+      "bytes": 3291,
+      "sha256": "f670af3a8be0b49f191c03744e2b56c53a0ae227f39532abf1226d03fd6e5822",
+      "sources": [
+        {
+          "path": "runs/native_endpoints_20261208/mace/core/analysis/method_summary.csv",
+          "sha256": "f670af3a8be0b49f191c03744e2b56c53a0ae227f39532abf1226d03fd6e5822"
+        }
+      ],
+      "transformation": "Copied byte for byte"
+    },
+    "results/n24/mace/core_per_fit.csv": {
+      "bytes": 9030,
+      "sha256": "ec4200c0a696ffdd2bf23d3b0eb638d9c06fc8a473c204208c340a0e79658acf",
+      "sources": [
+        {
+          "path": "runs/native_endpoints_20261208/mace/core/analysis/per_fit_metrics.csv",
+          "sha256": "ec4200c0a696ffdd2bf23d3b0eb638d9c06fc8a473c204208c340a0e79658acf"
+        }
+      ],
+      "transformation": "Copied byte for byte"
+    },
+    "results/n24/mace/core_per_request.csv": {
+      "bytes": 70792,
+      "sha256": "7bdf8d468933e565fe7f16ee5cdc4e3ed6ad9a98f58af75e560b2c63cd462d5a",
+      "sources": [
+        {
+          "path": "runs/native_endpoints_20261208/mace/core/analysis/per_request_metrics.csv",
+          "sha256": "7bdf8d468933e565fe7f16ee5cdc4e3ed6ad9a98f58af75e560b2c63cd462d5a"
+        }
+      ],
+      "transformation": "Copied byte for byte"
+    },
+    "results/n24/mace/frozen_proposal_per_fit.csv": {
+      "bytes": 96339,
+      "sha256": "09f532f31f813101ee7d5a1ccf8c3f43af3295a22daa3c5302b910e220b7bd9b",
+      "sources": [
+        {
+          "path": "runs/native_endpoints_20261208/mace/core/frozen_proposal_replay/per_fit.csv",
+          "sha256": "09f532f31f813101ee7d5a1ccf8c3f43af3295a22daa3c5302b910e220b7bd9b"
+        }
+      ],
+      "transformation": "Copied byte for byte"
+    },
+    "results/n24/mace/joint_per_request.csv": {
+      "bytes": 33594,
+      "sha256": "4c347eb0396ad2296ec35dd95caab1e2641dd89b1018b6c4828312cb9f7c3704",
+      "sources": [
+        {
+          "path": "runs/native_endpoints_20261208/mace/soap/followup/calibrated_joint/per_request.csv",
+          "sha256": "4c347eb0396ad2296ec35dd95caab1e2641dd89b1018b6c4828312cb9f7c3704"
+        }
+      ],
+      "transformation": "Copied byte for byte"
+    },
+    "results/n24/mace/latent_paired_per_fit.csv": {
+      "bytes": 10014,
+      "sha256": "4755a3a6cd59bdaa0e465e4f86d623fe2d067e863f91e0db6f046e41e06438e8",
+      "sources": [
+        {
+          "path": "runs/native_endpoints_20261208/mace/soap/hierarchical/interventions/paired_per_fit.csv",
+          "sha256": "4755a3a6cd59bdaa0e465e4f86d623fe2d067e863f91e0db6f046e41e06438e8"
+        }
+      ],
+      "transformation": "Copied byte for byte"
+    },
+    "results/n24/mixed/core_energy_resolution.csv": {
+      "bytes": 13239,
+      "sha256": "02f3b7bb9a5e9bc7801d2e7099c640da02bd4a3dcf79225e1a51c41b721f55ad",
+      "sources": [
+        {
+          "path": "final_project/runs/energy_aware_20261116/learning/analysis/energy_resolution_sweep.csv",
+          "sha256": "02f3b7bb9a5e9bc7801d2e7099c640da02bd4a3dcf79225e1a51c41b721f55ad"
+        }
+      ],
+      "transformation": "Copied byte for byte"
+    },
+    "results/n24/mixed/core_latent_diagnostics.csv": {
+      "bytes": 2269,
+      "sha256": "a2b0ae6ce8a004b6e307570686e34f9dd979daada3c89f04a23b8edf6a7fdd2a",
+      "sources": [
+        {
+          "path": "final_project/runs/energy_aware_20261116/learning/analysis/latent_diagnostics.csv",
+          "sha256": "a2b0ae6ce8a004b6e307570686e34f9dd979daada3c89f04a23b8edf6a7fdd2a"
+        }
+      ],
+      "transformation": "Copied byte for byte"
+    },
+    "results/n24/mixed/core_method_summary.csv": {
+      "bytes": 3276,
+      "sha256": "f2bc47b6747a370cdedff3a7c730dfe06192f746093667468091d7dffea24e6f",
+      "sources": [
+        {
+          "path": "final_project/runs/energy_aware_20261116/learning/analysis/method_summary.csv",
+          "sha256": "f2bc47b6747a370cdedff3a7c730dfe06192f746093667468091d7dffea24e6f"
+        }
+      ],
+      "transformation": "Copied byte for byte"
+    },
+    "results/n24/mixed/core_per_fit.csv": {
+      "bytes": 8862,
+      "sha256": "2e5ea0e5697a85e25d77d1b6a84dd808b02bfcbe792c01edf0464672ba2ee0e9",
+      "sources": [
+        {
+          "path": "final_project/runs/energy_aware_20261116/learning/analysis/per_fit_metrics.csv",
+          "sha256": "2e5ea0e5697a85e25d77d1b6a84dd808b02bfcbe792c01edf0464672ba2ee0e9"
+        }
+      ],
+      "transformation": "Copied byte for byte"
+    },
+    "results/n24/mixed/core_per_request.csv": {
+      "bytes": 70765,
+      "sha256": "d1651a913dafd334f1778351ea1d8a1c8caf69cb74e5488f34b2a955542c6a3b",
+      "sources": [
+        {
+          "path": "final_project/runs/energy_aware_20261116/learning/analysis/per_request_metrics.csv",
+          "sha256": "d1651a913dafd334f1778351ea1d8a1c8caf69cb74e5488f34b2a955542c6a3b"
+        }
+      ],
+      "transformation": "Copied byte for byte"
+    },
+    "results/n24/three_way/RESULTS.md": {
+      "bytes": 7555,
+      "sha256": "ca56d1ce2926d8fc66ee9c29ac2ea364b7766dbf851b6c232c008066b9ed8dcb",
+      "sources": [
+        {
+          "path": "runs/native_endpoints_20261208/analysis/RESULTS.md",
+          "sha256": "ca56d1ce2926d8fc66ee9c29ac2ea364b7766dbf851b6c232c008066b9ed8dcb"
+        }
+      ],
+      "transformation": "Copied byte for byte"
+    },
+    "results/n24/three_way/frozen_proposal_summary.csv": {
+      "bytes": 4616,
+      "sha256": "665f3d7aacfe43f40111f64b6e079c1c4661740b551fff13d16df222f0efcbdf",
+      "sources": [
+        {
+          "path": "runs/native_endpoints_20261208/analysis/frozen_proposal_summary.csv",
+          "sha256": "665f3d7aacfe43f40111f64b6e079c1c4661740b551fff13d16df222f0efcbdf"
+        }
+      ],
+      "transformation": "Copied byte for byte"
+    },
+    "results/n24/three_way/native_proposals_minus_frozen_replay.csv": {
+      "bytes": 3262,
+      "sha256": "d8a7ca4f369f267302ec5b54fd7a17f14c397e0a7f4a8b30d364b735758d898d",
+      "sources": [
+        {
+          "path": "runs/native_endpoints_20261208/analysis/native_proposals_minus_frozen_replay.csv",
+          "sha256": "d8a7ca4f369f267302ec5b54fd7a17f14c397e0a7f4a8b30d364b735758d898d"
+        }
+      ],
+      "transformation": "Copied byte for byte"
+    },
+    "results/n24/three_way/per_seed.csv": {
+      "bytes": 217391,
+      "sha256": "6c61d66072d86f77d7ab0a1c6786a1372d3354d1ebef2fa7d30f8d20d1725f49",
+      "sources": [
+        {
+          "path": "runs/native_endpoints_20261208/analysis/per_seed.csv",
+          "sha256": "6c61d66072d86f77d7ab0a1c6786a1372d3354d1ebef2fa7d30f8d20d1725f49"
+        }
+      ],
+      "transformation": "Copied byte for byte"
+    },
+    "results/n24/three_way/three_way_contrasts.csv": {
+      "bytes": 32018,
+      "sha256": "b5a4690db697ae6624c7803f59aada6f9312b06a28b8ba9ba1f0ca91f7141288",
+      "sources": [
+        {
+          "path": "runs/native_endpoints_20261208/analysis/three_way_contrasts.csv",
+          "sha256": "b5a4690db697ae6624c7803f59aada6f9312b06a28b8ba9ba1f0ca91f7141288"
+        }
+      ],
+      "transformation": "Copied byte for byte"
+    },
+    "results/n24/three_way/three_way_results.csv": {
+      "bytes": 59704,
+      "sha256": "fd19288606854faec0a81918329cf72e288a187d654a1b5798570f52de530520",
+      "sources": [
+        {
+          "path": "runs/native_endpoints_20261208/analysis/three_way_results.csv",
+          "sha256": "fd19288606854faec0a81918329cf72e288a187d654a1b5798570f52de530520"
+        }
+      ],
+      "transformation": "Copied byte for byte"
+    },
+    "results/n24/uma/core_energy_resolution.csv": {
+      "bytes": 13285,
+      "sha256": "95521a3f05466d32d7dda1c5bf2b2d2f2d5c2fe6c5360ce02c3180716c768f9b",
+      "sources": [
+        {
+          "path": "runs/native_endpoints_20261208/uma/core/analysis/energy_resolution_sweep.csv",
+          "sha256": "95521a3f05466d32d7dda1c5bf2b2d2f2d5c2fe6c5360ce02c3180716c768f9b"
+        }
+      ],
+      "transformation": "Copied byte for byte"
+    },
+    "results/n24/uma/core_latent_diagnostics.csv": {
+      "bytes": 2262,
+      "sha256": "e46e879dca8dd8cdcfbd794e2668ee07a16d191e5f6ded3a3d2670e6e1e3238a",
+      "sources": [
+        {
+          "path": "runs/native_endpoints_20261208/uma/core/analysis/latent_diagnostics.csv",
+          "sha256": "e46e879dca8dd8cdcfbd794e2668ee07a16d191e5f6ded3a3d2670e6e1e3238a"
+        }
+      ],
+      "transformation": "Copied byte for byte"
+    },
+    "results/n24/uma/core_method_summary.csv": {
+      "bytes": 3182,
+      "sha256": "1cf2bc2abf8a09914de266cabea28559520750716442e59f584c9550d7100b10",
+      "sources": [
+        {
+          "path": "runs/native_endpoints_20261208/uma/core/analysis/method_summary.csv",
+          "sha256": "1cf2bc2abf8a09914de266cabea28559520750716442e59f584c9550d7100b10"
+        }
+      ],
+      "transformation": "Copied byte for byte"
+    },
+    "results/n24/uma/core_per_fit.csv": {
+      "bytes": 8761,
+      "sha256": "175c6b3a80bea5042e2f4db0cdf0ac7d9694734b987ac26d82fc14ecde96bc87",
+      "sources": [
+        {
+          "path": "runs/native_endpoints_20261208/uma/core/analysis/per_fit_metrics.csv",
+          "sha256": "175c6b3a80bea5042e2f4db0cdf0ac7d9694734b987ac26d82fc14ecde96bc87"
+        }
+      ],
+      "transformation": "Copied byte for byte"
+    },
+    "results/n24/uma/core_per_request.csv": {
+      "bytes": 70769,
+      "sha256": "efcde0013a2b48e8e947c80b4b8ce8aa8be65a8fcc58be6d78fd978627040317",
+      "sources": [
+        {
+          "path": "runs/native_endpoints_20261208/uma/core/analysis/per_request_metrics.csv",
+          "sha256": "efcde0013a2b48e8e947c80b4b8ce8aa8be65a8fcc58be6d78fd978627040317"
+        }
+      ],
+      "transformation": "Copied byte for byte"
+    },
+    "results/n24/uma/frozen_proposal_per_fit.csv": {
+      "bytes": 96314,
+      "sha256": "b29645e7a576455127e54e1c3274900ac36009f3b7bb0d0003d0abf240825dca",
+      "sources": [
+        {
+          "path": "runs/native_endpoints_20261208/uma/core/frozen_proposal_replay/per_fit.csv",
+          "sha256": "b29645e7a576455127e54e1c3274900ac36009f3b7bb0d0003d0abf240825dca"
+        }
+      ],
+      "transformation": "Copied byte for byte"
+    },
+    "results/n24/uma/joint_per_request.csv": {
+      "bytes": 33792,
+      "sha256": "ba06e8d287f7421de399f5b19b71920d4d8bc6974d10b824d81def320f1890fa",
+      "sources": [
+        {
+          "path": "runs/native_endpoints_20261208/uma/soap/followup/calibrated_joint/per_request.csv",
+          "sha256": "ba06e8d287f7421de399f5b19b71920d4d8bc6974d10b824d81def320f1890fa"
+        }
+      ],
+      "transformation": "Copied byte for byte"
+    },
+    "results/n24/uma/latent_paired_per_fit.csv": {
+      "bytes": 10159,
+      "sha256": "147c8b416b77829a094b13459a52d5af4cc13936312073703697349367407cfe",
+      "sources": [
+        {
+          "path": "runs/native_endpoints_20261208/uma/soap/hierarchical/interventions/paired_per_fit.csv",
+          "sha256": "147c8b416b77829a094b13459a52d5af4cc13936312073703697349367407cfe"
+        }
+      ],
+      "transformation": "Copied byte for byte"
+    },
+    "results/n48/anchor_common_pool/all_physical_control_fit_replicates.csv": {
+      "bytes": 9284,
+      "sha256": "3e8d97652c5b3a6580c1e526ca3ce76a547454fecfd3b6e82692fbb559f426ac",
+      "sources": [
+        {
+          "path": "final_project/runs/enumerable_20261114/latent/confirmation/final_comparison/all_physical_control_fit_replicates.csv",
+          "sha256": "3e8d97652c5b3a6580c1e526ca3ce76a547454fecfd3b6e82692fbb559f426ac"
+        }
+      ],
+      "transformation": "Copied byte for byte"
+    },
+    "results/n48/anchor_common_pool/dimension_scorecard.csv": {
+      "bytes": 1683,
+      "sha256": "1faa255be56246fc1b50f23f256c7f7ec4d9f08e4f49a1f4d7c9d0973e130edf",
+      "sources": [
+        {
+          "path": "final_project/runs/enumerable_20261114/latent/confirmation/final_comparison/dimension_scorecard.csv",
+          "sha256": "1faa255be56246fc1b50f23f256c7f7ec4d9f08e4f49a1f4d7c9d0973e130edf"
+        }
+      ],
+      "transformation": "Copied byte for byte"
+    },
+    "results/n48/anchor_common_pool/oracle_yield_seed_balanced.csv": {
+      "bytes": 75197,
+      "sha256": "213bc553eeb6f4864f105348d71d383194c631a156d1b331071f0d6eb1267c53",
+      "sources": [
+        {
+          "path": "final_project/runs/enumerable_20261114/latent/confirmation/analysis_oracle/oracle_yield_seed_balanced.csv",
+          "sha256": "213bc553eeb6f4864f105348d71d383194c631a156d1b331071f0d6eb1267c53"
+        }
+      ],
+      "transformation": "Copied byte for byte"
+    },
+    "results/n48/anchor_common_pool/paired_effects.csv": {
+      "bytes": 87120,
+      "sha256": "020e98d47cd8e16c04a420b4c18afb2e4bd695c331b7c3e7715baf5a8124170d",
+      "sources": [
+        {
+          "path": "final_project/runs/enumerable_20261114/latent/confirmation/analysis_oracle/paired_effects.csv",
+          "sha256": "020e98d47cd8e16c04a420b4c18afb2e4bd695c331b7c3e7715baf5a8124170d"
+        }
+      ],
+      "transformation": "Copied byte for byte"
+    },
+    "results/n48/anchor_common_pool/physical_effects_seed_balanced.csv": {
+      "bytes": 9820,
+      "sha256": "0ffcbcb7347fb3c9ffaea560298f7d71af40ad3ac9f4bb2dd8998df17eeab169",
+      "sources": [
+        {
+          "path": "final_project/runs/enumerable_20261114/latent/confirmation/analysis_descriptors/physical_effects_seed_balanced.csv",
+          "sha256": "0ffcbcb7347fb3c9ffaea560298f7d71af40ad3ac9f4bb2dd8998df17eeab169"
+        }
+      ],
+      "transformation": "Copied byte for byte"
+    },
+    "results/n48/development/dimension_sweep.tex": {
+      "bytes": 721,
+      "sha256": "f132eb7e4fa25e3d4d8b9597b1c5bae74c18e5ae4927253e378e5006bb902dc2",
+      "sources": [
+        {
+          "path": "final_project/reports/adaptive_20261112/table_latent_primary.tex",
+          "sha256": "f132eb7e4fa25e3d4d8b9597b1c5bae74c18e5ae4927253e378e5006bb902dc2"
+        }
+      ],
+      "transformation": "Copied byte for byte"
+    },
+    "results/n48/development/latent_diagnostics_oracle_yield_seed_balanced.csv": {
+      "bytes": 128580,
+      "sha256": "28d79522500d298edc7073999d4433bbf21e2499069602355ef761a241c3e220",
+      "sources": [
+        {
+          "path": "final_project/artifacts/adaptive_20261112/latent_diagnostics/analysis_oracle/oracle_yield_seed_balanced.csv",
+          "sha256": "28d79522500d298edc7073999d4433bbf21e2499069602355ef761a241c3e220"
+        }
+      ],
+      "transformation": "Copied byte for byte"
+    },
+    "results/n48/development/latent_phase2_oracle_yield_seed_balanced.csv": {
+      "bytes": 132247,
+      "sha256": "d1673b0f875a5d4786c7589dd54b5fa8dec7559fa17ee96e27a9256ec0d58081",
+      "sources": [
+        {
+          "path": "final_project/artifacts/adaptive_20261112/latent_phase2/analysis_oracle/oracle_yield_seed_balanced.csv",
+          "sha256": "d1673b0f875a5d4786c7589dd54b5fa8dec7559fa17ee96e27a9256ec0d58081"
+        }
+      ],
+      "transformation": "Copied byte for byte"
+    },
+    "results/n48/frozen_final/paired_condition_and_latent_diagnostics.csv": {
+      "bytes": 6665,
+      "sha256": "df9538298ccff85b3a787a1e7f1e9ccbe02ea2e2ae98f8585223665c9dad4fe5",
+      "sources": [
+        {
+          "path": "runs/archived_worktrees/ECE285_overnight_models_20261108/final_project/reports/overnight_20261108/initial_controls_v1/diagnostics_by_fit.csv",
+          "sha256": "df9538298ccff85b3a787a1e7f1e9ccbe02ea2e2ae98f8585223665c9dad4fe5"
+        }
+      ],
+      "transformation": "Copied byte for byte"
+    },
+    "results/n48/frozen_final/static_paired_contrasts.csv": {
+      "bytes": 3590,
+      "sha256": "aaa23dc3bc9f984f8e0f05847a7e01a731e528ef26d4d3cc2bca000dd638d94c",
+      "sources": [
+        {
+          "path": "runs/archived_worktrees/ECE285_overnight_20261108/final_project/runs/overnight_20261108/final/static_independent_metrics/contrast_summary.csv",
+          "sha256": "aaa23dc3bc9f984f8e0f05847a7e01a731e528ef26d4d3cc2bca000dd638d94c"
+        }
+      ],
+      "transformation": "Copied byte for byte"
+    },
+    "results/n48/frozen_final/static_paired_per_fit.csv": {
+      "bytes": 10812,
+      "sha256": "eeb34140d6dcae34aed2da7ed340028415cc2232a9e2981259568810236aca52",
+      "sources": [
+        {
+          "path": "runs/archived_worktrees/ECE285_overnight_20261108/final_project/runs/overnight_20261108/final/static_independent_metrics/perfit_contrasts.csv",
+          "sha256": "eeb34140d6dcae34aed2da7ed340028415cc2232a9e2981259568810236aca52"
+        }
+      ],
+      "transformation": "Copied byte for byte"
+    },
+    "results/n48/frozen_final/static_per_fit.csv": {
+      "bytes": 5666,
+      "sha256": "b5d858a451776b5021af6b07f96c339590d56d715a0ace83cd478c0a1b058b02",
+      "sources": [
+        {
+          "path": "runs/archived_worktrees/ECE285_overnight_20261108/final_project/runs/overnight_20261108/final/static_evaluation/seed_metrics.csv",
+          "sha256": "b5d858a451776b5021af6b07f96c339590d56d715a0ace83cd478c0a1b058b02"
+        }
+      ],
+      "transformation": "Copied byte for byte"
+    },
+    "results/n48/frozen_final/static_sensitivity_table.csv": {
+      "bytes": 12946,
+      "sha256": "8efe930e883a935c1d6c1c04eb21b14debc3e7c8cf0b1f0e0c39b287c8ee6fdb",
+      "sources": [
+        {
+          "path": "runs/archived_worktrees/ECE285_overnight_20261108/final_project/runs/overnight_20261108/final/static_sensitivity_v2/summary.csv",
+          "sha256": "8efe930e883a935c1d6c1c04eb21b14debc3e7c8cf0b1f0e0c39b287c8ee6fdb"
+        }
+      ],
+      "transformation": "Copied byte for byte"
+    },
+    "results/n48/frozen_final/static_summary.csv": {
+      "bytes": 1475,
+      "sha256": "ca452331c472c39507282f463df1c40611d1e66f55a53c04b4cb704e02fcec89",
+      "sources": [
+        {
+          "path": "runs/archived_worktrees/ECE285_overnight_20261108/final_project/runs/overnight_20261108/final/static_evaluation/summary.csv",
+          "sha256": "ca452331c472c39507282f463df1c40611d1e66f55a53c04b4cb704e02fcec89"
+        }
+      ],
+      "transformation": "Copied byte for byte"
+    }
+  },
+  "format": "ece285-class-evidence-v1",
+  "label_scopes": {
+    "mace": "MACE-MH-1 omat_pbe energy at its own fixed-cell endpoint",
+    "mixed": "UMA-S-1.2.1 omat energy at independently MACE-MH-1 omat_pbe-relaxed fixed-cell endpoint",
+    "uma": "UMA-S-1.2.1 omat energy at its own fixed-cell endpoint"
+  },
+  "role_contract": {
+    "novel_search": 7808,
+    "search_including_train": 9856,
+    "staged_TEST_identities": 0,
+    "staged_TEST_labels": 0,
+    "train": 2048,
+    "val": 128
+  },
+  "scope": "Surrogate energy requests and interpretable latent control on fixed LCO parent models",
+  "source_path_base": "ECE285 integration workspace root; verification uses portable target paths",
+  "stages": {
+    "native_fits": {
+      "mace": 88,
+      "uma": 88
+    },
+    "native_optimizer_updates": {
+      "mace": 362000,
+      "uma": 362000
+    },
+    "native_task_receipts": 232
+  }
+}

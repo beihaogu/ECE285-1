@@ -1,0 +1,27 @@
+\section{Discussion and conclusion}
+The 24-site comparison favors spatial, percentile-conditioned generators
+over uniform and mutation sampling. The advantage persists across three
+surrogate energy references. Scores from the same saved generator do
+depend on the reference, especially when we switch the scoring potential,
+and retraining recovers much of that difference. The 48-site study supports
+providing the decoder with distance-resolved neighbor information.
+
+The matched generative models clarify what the latent vector contributes.
+The radial CVAE shows a small yield difference relative to AR and a weak
+yield response to zeroing the latent. With a richer structural encoder, we
+can instead move the latent vector to steer layer ordering. Calibrating
+latent samples by energy window improves the SOAP CVAE's energy targeting.
+Directly conditioning the AR on order still gives the highest joint yield
+among the three tested methods. The choice of generator thus depends on
+whether the objective is to use a latent representation to explore
+structural changes or to maximize the number of proposals satisfying a
+specific request.
+
+These findings concern vacancy patterns of layered LCO on surrogate-scored
+development benchmarks. They apply to the specified parent cells, symmetry
+groups, and geometry protocols. Independent DFT rankings would help
+establish how reliably the reference windows select the intended
+configurations. To assess value for potential training, one would also
+need diverse atomic displacements and strains, a held-out
+energy/force/stress comparison, and dynamics under matched operating
+conditions.
