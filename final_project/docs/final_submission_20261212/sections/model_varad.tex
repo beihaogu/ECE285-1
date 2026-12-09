@@ -1,14 +1,38 @@
 \subsection{Count-constrained autoregressive generation}
-\emph{Varad drafting. See \texttt{VARAD.md} for the implementation and
-derivation.} Both neural models decide which sites to occupy one at a time
-in a fixed site order. They share a gated recurrent unit (GRU) decoder that
-receives the request, previous decisions, and the remaining lithium count.
-The decoder also summarizes the occupancy of sites already assigned in
-each distance shell around the present site. For a mask $o$ and request $c$,
-\[
-p_\theta(o\mid c,z)=\prod_{i=1}^{M}p_\theta(o_i\mid o_{<i},c,z).
-\]
-The CVAE learns a distribution over a two-dimensional latent vector $z$
-from each complete training mask and uses a standard normal prior for
-generation. The AR baseline supplies the same decoder with the request
-and previous decisions, with the latent input omitted.
+\label{sec:model}
+Both neural generators set the occupancy of the $M$ sites one at a time in a
+fixed order. By the chain rule,
+\begin{equation}
+p_\theta(o\mid c,z)=\prod_{i=1}^{M}p_\theta(o_i\mid o_{<i},c,z),
+\label{eq:ar-factor}
+\end{equation}
+where $o_{<i}$ is the prefix and $z$ is present only in the CVAE. A gated
+recurrent unit (GRU) computes each factor, updating its hidden state from the
+previous decision, the request, the number of Li atoms left to place, and radial
+neighbor summaries of site $i$: counts of occupied, vacant and unassigned sites
+in each distance shell, computed from the prefix only. If no Li atoms remain,
+site $i$ is forced vacant; if the remaining count equals the sites left, it is
+forced occupied. Forced decisions have probability one and zero negative log
+likelihood (NLL). Otherwise we draw a Bernoulli outcome. Fitting uses the true
+TRAIN prefix (teacher forcing); generation uses the model's own samples.
+
+\paragraph{AR and CVAE.} The AR model fits Eq.~\eqref{eq:ar-factor} without $z$
+by minimizing the Bernoulli NLL over unforced sites. The CVAE's encoder reads
+the full mask and request and outputs
+$q_\phi(z\mid o,c)=\mathcal N(\mu_\phi,\operatorname{diag}\sigma^2_\phi)$. We
+draw $z=\mu_\phi+\sigma_\phi\odot\epsilon$, $\epsilon\sim\mathcal N(0,I)$, pass
+it to the decoder at every site, and minimize
+\begin{equation}
+\E_{q_\phi(z\mid o,c)}\!\left[-\log p_\theta(o\mid c,z)\right]
++\beta\,\KL\!\left(q_\phi(z\mid o,c)\,\Vert\,\mathcal N(0,I)\right),
+\label{eq:cvae-loss}
+\end{equation}
+with $\beta$ annealed to $0.1$. Generation draws $z\sim\mathcal N(0,I)$ and then
+samples sites as in AR. The matched AR uses the same radial decoder without $z$
+or the KL term. In the 24-site study, $D=2$; both models use width 64, batch
+512, Adam, 4,000 updates and the terminal checkpoint.
+
+\paragraph{Non-neural baselines.} \emph{Uniform fixed-count sampling} picks $n$
+of the $M$ sites at random. \emph{One-swap mutation} takes a TRAIN mask in the
+requested window and exchanges one occupied and one vacant site. All methods
+receive equal attempts and are scored with Eq.~\eqref{eq:useful-yield}.
