@@ -8,14 +8,12 @@ the evidence for each section.
 **Varad's revision starts here.** The [updated guide](VARAD.md#what-to-keep-and-change-from-the-preview)
 reviews the three-page preview and Overleaf bundle. It shows what to reuse
 from the 48-site analysis and how to lead with the 24-site results in this draft.
-The [AI writing handoff](VARAD.md#ai-writing-handoff) has the attachment list,
-a paste-ready prompt, and instructions for returning edits to the shared draft.
 
 | Writer | Sections | Start here |
 | --- | --- | --- |
 | Ricardo | Abstract, introduction and related work, data and featurization, yield, discussion and conclusion | [Abstract](sections/abstract.tex), [introduction](sections/introduction.tex), [data](sections/data.tex), [evaluation](sections/evaluation.tex), [conclusion](sections/conclusion.tex) |
-| Varad | Model and baselines, main results, posterior collapse | [Varad's guide](VARAD.md) |
-| Beihao | Feature, latent and decoder ablations, joint energy and order | [Beihao's guide](BEIHAO.md) |
+| Varad | Model and baselines, main results, posterior collapse | [Varad's guide](VARAD.md) · [AI handoff](VARAD.md#ai-writing-handoff) |
+| Beihao | Feature, latent and decoder ablations, joint energy and order | [Beihao's guide](BEIHAO.md) · [AI handoff](BEIHAO.md#ai-writing-handoff) |
 
 ## Paper structure
 
@@ -32,6 +30,26 @@ eight. The abstract and most of the introduction should fit on the first page.
 Aim for about two pages each for Varad's and Beihao's first drafts. The available
 generative evidence supports this paper. An MLIP fine-tuning test with new DFT
 labels belongs in a follow-up with a separately held-out physical reference.
+
+## AI-assisted writing
+
+Use the prompt and attachment list for your section.
+[Varad's handoff](VARAD.md#ai-writing-handoff) · [Beihao's handoff](BEIHAO.md#ai-writing-handoff)
+
+1. Give ChatGPT or Claude your guide, the current LaTeX fragments, and the
+   linked result tables. Include earlier prose as drafting context. Use the
+   shared manuscript for definitions and the checked-in evidence for numbers.
+   The compact summaries are enough for the writing task. Keep protected
+   TEST material and unpublished raw files in the project workspace.
+2. Ask for LaTeX that fits the existing manuscript and a separate claim-to-source
+   list. Keep the section labels, shared tables, figure paths, and bibliography
+   keys so collaborators can reference them across sections. Flag gaps where
+   the supplied files cannot support a claim.
+3. Verify each result against its source before retaining it. Check the cell
+   size, scoring reference, request protocol, yield denominator, and paired
+   fit count. Confirm that error bars described as sample SDs come from the
+   paired fits. Build the paper and submit the reviewed fragments from your
+   writing branch. [Build and branch instructions](#build-and-edit)
 
 ## Build and edit
 

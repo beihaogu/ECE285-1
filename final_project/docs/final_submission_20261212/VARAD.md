@@ -134,13 +134,17 @@ mechanism that could explain them.
 
 ## AI writing handoff
 
-Paste the prompt below into ChatGPT or Claude and attach this guide, your
-`section_varad.tex` preview, the current `main.tex`, Ricardo's
-`sections/data.tex` and `sections/evaluation.tex`, your three current section
-files, and the linked [three-way results](../../artifacts/final_paper_20261212/results/n24/three_way/RESULTS.md)
-and [paired contrasts](../../artifacts/final_paper_20261212/results/n24/three_way/three_way_contrasts.csv).
-Attach `references.bib` if asking for citations. Use the checked-in summaries
-for the data.
+Paste the prompt below into ChatGPT or Claude and attach these files:
+
+- [This guide](VARAD.md), your earlier `section_varad.tex` preview, and the
+  current [model](sections/model_varad.tex), [results](sections/results_varad.tex),
+  and [collapse](sections/collapse_varad.tex) fragments.
+- [The main manuscript](main.tex), [Ricardo's data section](sections/data.tex),
+  and [yield definition](sections/evaluation.tex). Include
+  [the bibliography](references.bib) if asking for citations.
+- [The 24-site results](../../artifacts/final_paper_20261212/results/n24/three_way/RESULTS.md)
+  and [paired contrasts](../../artifacts/final_paper_20261212/results/n24/three_way/three_way_contrasts.csv).
+  Attach the linked historical audit if carrying a numerical 48-site example forward.
 
 > Revise my ECE 285 paper sections using the attached VARAD.md as the
 > assignment. Preserve the clear explanations from my preview. Where evidence
@@ -168,3 +172,4 @@ interval with a documented calculation. Use the [shared build instructions](READ
 to check labels and page length. Open your pull request from a personal
 writing branch into `project/final-paper-20261208`. Include the three revised
 fragments and any new figure source with the evidence for its caption.
+[Shared workflow and review checklist](README.md#ai-assisted-writing)

@@ -57,7 +57,7 @@ fixed. Discuss these three results:
    18 requests and deduplicates within each. Use the exact matched rows for
    original SOAP, calibrated SOAP, and explicit-order AR. For the mixed
    reference they are 9.38%, 9.41%, and 11.72%, respectively. An order
-   response when (z) is moved can be real even when explicit conditioning
+   response when $z$ is moved can be real even when explicit conditioning
    yields more qualifying structures.
 
 [Source for all three tests](../../artifacts/final_paper_20261212/results/n24/three_way/) · [Latent intervention figure](figures/latent_control.pdf)
@@ -75,3 +75,59 @@ Keep zeroing, steering, useful joint yield, and likelihood as distinct tests.
 Individual latent predictions or correlations alone give weaker evidence than
 matched changes in generated masks. Use the fixed development roles and give
 the sample SD and reference with each quantitative comparison.
+
+## AI writing handoff
+
+Paste the prompt below into ChatGPT or Claude. Attach these files so the tool
+can work from the same draft and evidence as the rest of the team.
+
+- [This guide](BEIHAO.md), [your LaTeX fragment](sections/ablations_beihao.tex),
+  and the [latent intervention figure](figures/latent_control.pdf).
+- [The main manuscript](main.tex), [Ricardo's data section](sections/data.tex), and
+  [yield definition](sections/evaluation.tex), plus
+  [the bibliography](references.bib) for any citations.
+- [The 24-site results](../../artifacts/final_paper_20261212/results/n24/three_way/RESULTS.md)
+  and [paired contrasts](../../artifacts/final_paper_20261212/results/n24/three_way/three_way_contrasts.csv).
+  Add [the metric table](../../artifacts/final_paper_20261212/results/n24/three_way/three_way_results.csv)
+  for exact intervention values.
+- For any 48-site example you keep, attach its evidence from this guide.
+  Include the relevant excerpt of [your independent audit](https://github.com/rsilvabuarque/ECE285-1/pull/1)
+  if you cite that work.
+
+> Help me revise the ECE 285 ablations and physical control section using the
+> attached BEIHAO.md as the assignment. Return one LaTeX fragment for
+> ablations_beihao.tex, about two pages including the existing figure. Keep
+> the section label sec:ablations, the figure label fig:latent-control, and
+> the figure's existing path. Use the shared paper's notation and definitions
+> and cite only documented results and existing bibliography keys.
+>
+> Organize the section around which changes improve useful yield and which
+> make the latent vector control structure. Keep the 48-site radial and
+> angular comparisons in their original protocol. In the 24-site study,
+> compare each decoder ablation with its matched control. For the denoiser,
+> use the three-seed radial AR comparison and show both novelty alone and
+> novel correct-window yield. Treat the independent audit as corroborating
+> evidence within the scope of the tests it actually ran.
+>
+> Explain what each latent test changes and what it holds fixed. Separate
+> zeroing the latent from steering along the TRAIN-fitted direction for
+> layer-normal ordering. Describe window-wise Gaussian calibration as a
+> change to latent sampling with the trained decoder frozen. Report
+> energy-only yield separately from the 18-request joint energy-and-order
+> yield. Compare calibrated SOAP with the explicit-order AR control on the
+> joint task. Distinguish evidence of useful steering from evidence of
+> better yield. If including the 48-site vacancy-pair result, identify its
+> different structural observable and scale.
+>
+> Give each numeric claim its benchmark, energy reference, comparator, and
+> fit count where relevant. Use percentage points for yield changes and
+> sample standard deviations for variation across fits. After the LaTeX,
+> give me a compact claim-to-source list with the source file and metric
+> row for each quantitative claim. Flag unsupported claims for me to check
+> before including them.
+
+Review the claim-to-source list yourself. Check the energy reference, the
+three- versus five-fit scope, and whether each metric concerns novelty,
+energy targeting, ordering response, or joint targeting. Build the shared
+manuscript and open a pull request from your writing branch with the revised
+fragment and any figure changes. [Shared workflow and review checklist](README.md#ai-assisted-writing) · [Build and branch instructions](README.md#build-and-edit)
