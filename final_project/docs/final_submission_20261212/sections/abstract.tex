@@ -8,8 +8,9 @@ development catalogue, a spatial CVAE yields 25.01--27.34\% qualifying
 proposals, a matched AR yields 24.51--26.60\%, and one-swap mutation yields
 18.80--20.57\%. The small CVAE--AR difference and the weak response to
 removing the radial CVAE's latent vector limit the evidence for a yield
-gain from the latent code. A richer structural encoder learns a latent
-direction that changes lithium ordering across layers. Calibrating where
+gain from the latent code. After training a richer structural encoder,
+we identify a direction in its latent space along which the generated
+layers become more unevenly occupied. Calibrating where
 that model samples the latent improves its energy targeting, while explicit
 AR conditioning gives the highest yield on joint energy-and-order requests.
 Additional 48-site experiments show how distance-resolved neighborhood

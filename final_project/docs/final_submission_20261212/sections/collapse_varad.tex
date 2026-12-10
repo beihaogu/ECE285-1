@@ -1,7 +1,46 @@
 \section{What does the radial CVAE learn in its latent space?}
 \label{sec:collapse}
-\emph{Varad drafting.} Zeroing the latent vector of the radial CVAE changes
-some generated masks and has little effect on novel, correct-window yield
-(Figure~\ref{fig:latent-control}a). The section will explain this observation
-alongside the small divergence from the prior and the performance of the
-AR control.
+\paragraph{Distance from the prior.} \emph{Posterior collapse} is the case in
+which the encoder returns the prior, $q_\phi(z\mid o,c)=\mathcal N(0,I)$, for
+every mask, so $z$ carries no information about it. On the 24-site benchmark
+(mixed reference), the radial CVAE is close to this case: its VAL KL to the prior is $0.0083\pm0.0016$ nats per mask, and
+swapping encoder distributions between masks at the same request changes
+mean reconstruction NLL by less than $10^{-6}$ nats per mask in each fit,
+averaged over validation masks and latent draws. A small KL
+alone does not show what the decoder uses in generation, so we test that
+directly.
+
+\paragraph{Intervention and matched AR.} With the energy request and site-sampling
+draws fixed, replacing the prior draw of $z$ with $z=0$ changes the generated
+symmetry orbit in $13.49\pm1.32\%$ of paired draws but changes novel,
+correct-window yield by only $-0.048\pm0.351$ points
+(Figure~\ref{fig:latent-control}a). Moving $z$ along a TRAIN-fitted ordering
+direction leaves layer order nearly unchanged ($-0.008\pm0.011$ TRAIN SD;
+Figure~\ref{fig:latent-control}b). Some structures depend on $z$, but the
+measured yield benefit is small, consistent with the CVAE$-$AR difference of
+$+0.73\pm1.35$ points. These differences are small relative to their
+variability; they do not establish exact equivalence.
+
+\begin{figure}[t]
+  \centering
+  \includegraphics[width=0.5\linewidth]{figures/kl_curves_n48.pdf}
+  \caption{Validation KL during training, 48-site assessment (3 fits per model).}
+  \label{fig:kl-curves}
+\end{figure}
+
+\paragraph{A possible explanation.} During fitting, the decoder already sees
+the true prefix, the requested count and energy, and nearby occupancies, which
+predict much of each decision; the KL term in Eq.~\eqref{eq:cvae-loss} makes
+extra reliance on the encoder costly. This is consistent with the diagnostics
+but not directly measured. Reconstruction and generation are also different
+tests: reconstruction uses a $z$ from an encoder that has seen the mask, while
+generation draws $z$ from the prior. The 48-site assessment shows both behaviors
+(Figure~\ref{fig:kl-curves}). At 4,000 updates, validation KL ranges from
+$0.0075$ to $0.0199$ nats per mask across the six graph-encoder fits and from
+$11.6$ to $17.7$ across the six dense-encoder fits. At the selected
+validation checkpoints, the dense CVAE ($D=4$) reconstructed masks with
+$16.8$--$17.3$ nats of NLL compared with $23.0$ for the dense AR baseline.
+Their UMA yields were $31.0\%$ and $34.4\%$, respectively. A
+mismatch between training-time encoder distributions and the generation-time
+prior is one possible explanation. Section~\ref{sec:ablations} tests richer
+encoders.

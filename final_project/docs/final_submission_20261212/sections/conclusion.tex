@@ -8,8 +8,9 @@ providing the decoder with distance-resolved neighbor information.
 
 The matched generative models clarify what the latent vector contributes.
 The radial CVAE shows a small yield difference relative to AR and a weak
-yield response to zeroing the latent. With a richer structural encoder, we
-can instead move the latent vector to steer layer ordering. Calibrating
+yield response to zeroing the latent. With a richer structural encoder,
+a direction fitted to training masks after model training lets us steer
+the average layer ordering of generated samples. Calibrating
 latent samples by energy window improves the SOAP CVAE's energy targeting.
 Directly conditioning the AR on order still gives the highest joint yield
 among the three tested methods. The choice of generator thus depends on

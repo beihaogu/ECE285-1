@@ -1,18 +1,83 @@
 \section{Ablations and physical control}
 \label{sec:ablations}
+\paragraph{Does the richer encoder use the latent?}
+We add a learned projection of the site-level SOAP descriptors to the graph
+encoder. This gives the encoder more information about the local arrangement
+and adds trainable parameters. The decoder still has only the request,
+latent, and site history at generation. Under the mixed reference, the SOAP
+encoder's validation KL is $5.45\pm0.12$ nats per mask. Drawing the
+latent from another validation mask's encoder distribution within the
+same energy window raises reconstruction NLL by $8.79\pm0.46$ nats per
+mask. The radial
+decoder barely responded to this swap (Sec.~\ref{sec:collapse}). Thus the
+SOAP latent carries information the decoder uses to reconstruct individual
+masks. It also matters when generating fresh masks. Replacing a standard
+normal draw with $z=0$ lowers mixed-reference energy-window yield by
+$9.75\pm1.75$ percentage points (Fig.~\ref{fig:latent-control}a).
 \begin{figure}[t]
   \centering
   \includegraphics[width=\linewidth]{figures/latent_control.pdf}
   \caption{Paired latent interventions in the 24-site benchmark. (a) Change in
   novel, correct-window yield after replacing the sampled latent with zero.
-  (b) Change in layer-order power when varying the latent along a direction
-  fitted on the training set, with the energy request fixed. Points and bars
+  (b) Mean change in layer-order power across all paired draws when varying
+  the latent along a direction fitted after training, with the energy request
+  and site-sampling random draws fixed. Points and bars
   show means and sample standard deviations over five paired fits.
   Layer-order shifts are reported in training-set standard deviations.}
   \label{fig:latent-control}
 \end{figure}
-\emph{Beihao drafting.} The figure anchors the comparison between the radial
-CVAE and the model with a richer structural encoder. The section will connect
-these interventions to the representation and decoder ablations, then compare
-prior calibration and explicit conditioning on joint energy and ordering
-requests.
+\paragraph{Can we steer the generated layers?}
+After training, we encode the TRAIN masks and measure their layer-order
+power $P$ (Sec.~\ref{sec:evaluation}). We subtract the mean of each quantity
+within its energy window, then take the direction in the two-dimensional
+latent space whose projection has the largest covariance with $P$. This
+removes between-window differences from the fit. To test the direction,
+we move only the projection of each latent draw from the 10th to the 90th
+percentile of a standard normal, keeping the energy request, perpendicular
+component and site-sampling draws fixed. Under the mixed reference, the
+average order rises by $1.449\pm0.136$ TRAIN standard deviations for SOAP
+and changes by $-0.008\pm0.011$ for the radial CVAE
+(Fig.~\ref{fig:latent-control}b). Each shift averages all paired masks
+and uses the spread of $P$ across the 2,048 TRAIN masks as its unit.
+The error bars describe variation across model fits.
+
+\paragraph{Does steering give the user the requested structures?}
+For energy alone, we changed the distribution of latent draws with the
+trained SOAP weights fixed. In each TRAIN energy window we fitted a
+Gaussian matching the encoder's posterior means and their uncertainty.
+Sampling from that window's Gaussian raised mixed-reference yield
+from $21.43\%$ to $23.74\%$ ($+2.31\pm0.81$ points). The radial AR
+still reached $26.60\%$ on the same task.
+
+\input{tables/n24_joint}
+For a joint request, the SOAP sampler uses a regression fitted on TRAIN
+to translate the desired order quartile in that energy window into a
+latent projection bounded by the range of the steering sweep. The
+calibrated sampler uses the same target projection with its window-specific
+Gaussian. As a direct comparison, the explicit-order AR receives the
+standardized numerical order target as another input. The mixed-reference
+joint yields were $9.38\%$ for SOAP and $9.41\%$ after calibration
+($+0.03\pm0.17$ points). Explicit-order AR reached $11.72\%$ and had the
+highest joint yield across all three references (Table~\ref{tab:n24-joint}).
+Moving a latent coordinate can shift the mean order even when relatively
+few distinct proposals meet both thresholds.
+
+\paragraph{Other ways of changing generation.}
+Restricting the CVAE decoder to local context removes its recurrent memory
+of earlier sites. This reduced mixed-reference energy-window yield by
+$9.15\pm0.87$ points relative to the radial CVAE. Allowing the first
+0.1 nat of KL per latent dimension without an incremental penalty changed
+local-CVAE yield by $-0.03\pm0.24$ points. A decoder that first assigned
+Li counts to layers and then filled their sites also lost $9.23\pm1.12$
+points relative to the radial CVAE. A masked denoiser, which fills hidden
+sites in stages, illustrates the trade-off between novelty and targeting.
+Across three matched fits it produced more distinct novel masks than
+radial AR ($54.73\%$ versus $49.43\%$ of attempts), yet fewer qualified
+for the requested energy window ($16.90\%$ versus $26.97\%$).
+
+A separate three-fit, 48-site experiment added angles between assigned
+neighbors to the decoder. A histogram of neighbor-pair angles changed
+balanced UMA yield by $+0.06\pm1.02$ points relative to a radial control
+with the same input width. This comparison concerns the information
+available while choosing sites. The SOAP experiment changes what the
+encoder can read from a complete mask during training.

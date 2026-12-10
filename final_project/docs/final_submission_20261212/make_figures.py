@@ -95,6 +95,39 @@ def make_workflow():
     plt.close(fig)
 
 
+def make_joint_table():
+    methods = (
+        ("SOAP CVAE", "SOAP_CVAE"),
+        ("Window-calibrated SOAP CVAE", "SOAP_CVAE_calibrated"),
+        ("Explicit-order AR", "Explicit_AR"),
+    )
+    rows = []
+    for label, method in methods:
+        cells = [label]
+        for reference in REFERENCES:
+            mean, sd = summary["joint", method, "joint_targeted_novel_yield_mean", reference]
+            cells.append(rf"\({mean:.2f}\pm{sd:.2f}\)")
+        rows.append(" & ".join(cells) + r" \\")
+    header = r"""\begin{table}[tb]
+\centering
+\caption{Novel yield (\%) when both energy and layer order are requested
+on the 24-site catalogue. Entries are means and sample standard deviations
+over five fits. The first model in each column scores the energy, and
+the second relaxes the geometry.}
+\label{tab:n24-joint}
+\small
+\begin{tabular}{lrrr}
+\toprule
+Method & UMA on MACE & UMA on UMA & MACE on MACE \\
+\midrule
+"""
+    footer = r"""\bottomrule
+\end{tabular}
+\end{table}
+"""
+    (PAPER / "tables/n24_joint.tex").write_text(header + "\n".join(rows) + "\n" + footer)
+
+
 def make_latent_figure():
     fig, axes = plt.subplots(1, 2, sharey=True, figsize=(7.1, 2.4),
                              gridspec_kw={"width_ratios": (1.3, 1.0), "wspace": .21})
@@ -130,5 +163,6 @@ def make_latent_figure():
 
 if __name__ == "__main__":
     make_main_table()
+    make_joint_table()
     make_workflow()
     make_latent_figure()

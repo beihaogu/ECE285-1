@@ -1,124 +1,34 @@
-# Beihao's writing guide
+# Beihao’s guide to Section 6
 
-Read Sections 2–5 of the [reviewed Ricardo–Varad draft](reviews/ricardo_varad_pr2_reviewed.pdf).
-It includes Varad’s model, results and posterior-collapse sections from
-[PR #2](https://github.com/rsilvabuarque/ECE285-1/pull/2) with Ricardo’s
-sections and the review wording corrections. The [project overview](PAPER_OVERVIEW.md)
-gives the scientific context. Your deliverable is [Section 6](sections/ablations_beihao.tex),
-about two pages including the [existing intervention figure](figures/latent_control.pdf).
+[Current report PDF](main.pdf) · [Editable Section 6](sections/ablations_beihao.tex) · [Paper overview and DGM primer](PAPER_OVERVIEW.md)
 
-Varad ends Section 5 with a specific finding. In the radial CVAE, changing
-the latent can change the mask while barely changing energy-window yield.
-Your section answers the next question: **Does a richer encoder give us a
-way to control the arrangement of Li, and does that help a user who requests
-both a particular energy and a particular ordering?** This is the evidence
-behind the second half of the abstract and the conclusion.
+**Your assignment is to review and revise the working text in Section 6 in your own voice.** Ricardo has defined the energy and order requests in Section 3.2. Varad has shown in Section 5 that the radial decoder can change individual masks when its latent changes, yet its energy-window yield barely moves. Section 6 now contains a working draft, the latent intervention figure and the joint-yield table. This is an editorial starting point for your contribution. If you have already written a draft, reconcile it with these results and keep your explanations where they communicate the evidence more clearly.
 
-## The three comparisons to lead with
+The question you can answer is **what can we actually do with a latent code once the decoder uses it?** There are three progressively harder tests. Does a mask reconstruct more accurately from its own latent draw than from another mask’s? Can a user move the code to change the *average* ordering of the generated layers? How often does an individual generated pattern meet *both* the specified energy and ordering requirements? The answers can differ. These tests support the claims in the abstract and discussion.
 
-1. **Change the encoder and measure what the latent controls.** Refer back to
-   Ricardo's description of SOAP, the site descriptor that summarizes the
-   surrounding atoms. In the baseline graph encoder, sites exchange information
-   with neighbors. The network averages Li-site and host features separately
-   and combines them with the request to predict the latent mean and variance.
-   The SOAP variant adds a learned projection of SOAP features to the Li-site
-   inputs at training time. The decoder still sees the request, the sampled
-   latent, and previous site decisions. The richer encoder also adds parameters.
-   If quoting input width, say *390 channels, 146 active after TRAIN scaling*.
-   The near-constant channels are set to zero.
-   [Encoder implementation](../../scripts/final_paper_20261212/archive/source_project/src/cathode_cvae/learning/soap_graph_encoder.py) · [Feature preparation](../../scripts/final_paper_20261212/archive/source_project/scripts/local_latent_20261124/build_soap_cache.py)
+## Review the evidence in this order
 
-   Interpret the two panels of `fig:latent-control`, Figure 3 in the reviewed
-   copy. Panel (a) measures sensitivity. Under the mixed reference, replacing
-   the SOAP latent with zero costs **9.75 ± 1.75 percentage points** of
-   energy-only yield over five paired fits. Section 5 already supplies the
-   radial comparison. Panel (b) measures steering. Define order as the
-   power of the first layer-normal Fourier mode of Li occupancy. It measures
-   how strongly occupancy varies across layers in that particular pattern.
-   Within each TRAIN energy window, center the encoded means and order values.
-   Their covariance gives a latent direction associated with the measured
-   order. When decoding, move only the projection on this direction from
-   the standard-normal 10th to 90th percentile and hold the perpendicular
-   component, energy request and site random draws fixed. The measured
-   shift is **+1.449 ± 0.136 TRAIN standard deviations** for SOAP under the
-   mixed reference. Explain that 1.449 describes a physical response in
-   units of the training spread, and 0.136 describes variation across fits.
-   [Intervention implementation](../../scripts/final_paper_20261212/archive/source_project/scripts/local_latent_20261124/latent_intervention.py) · [Intervention measurements](../../artifacts/final_paper_20261212/results/n24/three_way/RESULTS.md#latent-interventions)
+| Test | What to explain in the paper | Where to check it |
+| --- | --- | --- |
+| Encoded information | Both CVAEs have a two-dimensional latent and the same radial generation inputs. SOAP adds a learned projection of local structural descriptors to the encoder. Its input width is 390, with 146 varying channels after TRAIN scaling. Both the available information and the encoder parameter count change. On validation masks in the mixed reference, SOAP has KL **5.45 ± 0.12 nats per mask**. Swapping encoder distributions between masks at the same energy request raises mean reconstruction loss by **8.79 ± 0.46 nats per mask**. Varad reports the near-zero radial response. This swap tests whether the decoder uses mask-specific information during reconstruction. | [SOAP feature preparation](../../scripts/final_paper_20261212/archive/source_project/scripts/local_latent_20261124/build_soap_cache.py) · [Encoder](../../scripts/final_paper_20261212/archive/source_project/src/cathode_cvae/learning/soap_graph_encoder.py) · [Swap implementation](../../scripts/final_paper_20261212/archive/source_project/scripts/local_latent_20261124/posterior_swap_readout.py) · [Metric rows in group `soap_posterior`](../../artifacts/final_paper_20261212/results/n24/three_way/three_way_results.csv) |
+| Changing the generated masks | Panel (a) of the intervention figure replaces a sampled latent with zero at fixed request and site-level random draws. This costs SOAP **9.75 ± 1.75 percentage points** of energy-only yield. Panel (b) varies the projection along a direction fitted **after** training. Center TRAIN posterior means and layer order inside each energy window, then choose the direction of greatest covariance with order. Moving the projection from the 10th to the 90th standard-normal percentile increases average order by **1.449 ± 0.136 TRAIN standard deviations** for SOAP. The radial shift is **−0.008 ± 0.011**. The shift averages all paired draws. Its unit is the spread of order across the 2,048 TRAIN masks. The uncertainty shown is the sample SD over five fits. | [Figure](figures/latent_control.pdf) · [Intervention and scoring code](../../scripts/final_paper_20261212/archive/source_project/scripts/local_latent_20261124/latent_intervention.py) · [Measurements across all three references](../../artifacts/final_paper_20261212/results/n24/three_way/RESULTS.md#latent-interventions) |
+| Hitting the requested energy | Calibration changes where the trained SOAP decoder draws its latent. For each TRAIN energy window, fit a Gaussian using the posterior means and posterior variances. The network weights stay fixed. Mixed-reference energy-only yield improves from **21.43% to 23.74%** (**+2.31 ± 0.81 points**). The matched radial AR reaches **26.60%**. This is the nine-request task. | [Results and paired contrasts](../../artifacts/final_paper_20261212/results/n24/three_way/RESULTS.md) |
+| Hitting energy and order together | Refer to Section 3.2 for the 18 requests and denominator. SOAP uses a TRAIN-fitted regression to set a bounded projection for each physical target. The two SOAP samplers use the same projection. The calibrated one samples the remaining variation from its window-specific Gaussian. Explicit-order AR receives the standardized numerical order target directly. Mixed-reference joint yields are **9.38%, 9.41% and 11.72%**, respectively. Calibration changes joint yield by **+0.03 ± 0.17 points**. Explicit-order AR has the highest mean for all three references in the joint table. The fixed low-to-high sweep in panel (b) and this quartile-targeted test ask different questions. | [Joint table](tables/n24_joint.tex) · [Quartiles and AR input](../../scripts/final_paper_20261212/archive/source_project/src/cathode_cvae/learning/explicit_layer_condition.py) · [Regression and joint scoring](../../scripts/final_paper_20261212/archive/source_project/scripts/soap_training_20261125/joint_order.py) · [Calibrated joint sampler](../../scripts/final_paper_20261212/archive/scripts/calibrated_joint.py) |
 
-2. **Change how the trained SOAP model samples its latent.** Compare draws
-   from the standard normal with draws from a Gaussian fitted to the TRAIN
-   encoder's posterior moments in each energy window. The encoder and decoder
-   weights stay fixed. On **energy only**, mixed-reference SOAP yield rises
-   from **21.43% to 23.74%**. The paired gain is **2.31 ± 0.81 points**.
-   For context, radial AR achieves **26.60%** and radial CVAE **27.34%**
-   under the same energy evaluation. This comparison explains what
-   calibration buys without attributing the change to model retraining.
-   [Energy results and paired contrasts](../../artifacts/final_paper_20261212/results/n24/three_way/RESULTS.md)
+For all four rows, “mixed” means UMA energies on MACE-relaxed geometries at 12 of 24 Li sites. Table 1 and the joint table each also give results for UMA and MACE on their own endpoints. The primary energy-only comparison has nine TRAIN percentile windows and 512 attempts per window. The joint task has 512 attempts for each of 18 requests, or 9,216 per fit. It counts each eligible unique orbit once within the request when its energy qualifies and its order is at or below that window’s TRAIN lower quartile or at or above its upper quartile, as requested. Order here measures a specific modulation in Li occupation across layers. Two patterns can share that value. All counts include unsuccessful attempts in the denominator. [Evaluation methods](sections/evaluation.tex)
 
-3. **Ask whether steering meets a user's joint request.** For each of the
-   nine energy windows request low or high layer order. A hit must be a
-   distinct eligible SEARCH orbit, in the energy window, and at/below the
-   window's TRAIN 25th percentile of order or at/above its 75th, respectively.
-   Deduplicate within each request, divide by all 512 draws, then average the
-   18 request yields (9,216 draws per fit). The explicit-order AR receives the
-   order target directly. The calibrated SOAP comparison preserves the same
-   target projection on the steering direction while resampling the remaining
-   latent variation. On **energy and order together**, mixed-reference yields
-   are **9.38%** for original SOAP, **9.41%** for calibrated SOAP and **11.72%**
-   for explicit-order AR. Calibration changes joint yield by **+0.03 ± 0.17
-   points** in this reference. Explicit AR has the highest joint yield under
-   all three energy references. A compact table can place the three joint
-   methods side by side if space permits. [Joint scoring](../../scripts/final_paper_20261212/archive/source_project/scripts/soap_training_20261125/joint_order.py) · [Calibrated joint sampler](../../scripts/final_paper_20261212/archive/scripts/calibrated_joint.py) · [Paired comparisons](../../artifacts/final_paper_20261212/results/n24/three_way/three_way_contrasts.csv)
+## Supporting ablations and boundaries
 
-## Supporting ablations
+The final paragraph already includes two attempts to change how the decoder uses its latent. The local decoder gives up its recurrent memory of the full prefix. Its energy-only yield fell **9.15 ± 0.87 points** relative to radial CVAE. Giving each local latent dimension a small unpenalized KL allowance (“free nats”) changed local yield by **−0.03 ± 0.24 points**. Generating layer counts before individual sites cost **9.23 ± 1.12 points** relative to radial CVAE. Those differences measure generation yield. Use a swap test or intervention when making claims about latent use. [Five paired fits and controls](../../artifacts/final_paper_20261212/results/n24/three_way/RESULTS.md#paired-contrasts)
 
-Use the **masked denoiser** for one short example of why novelty and useful
-yield can favor different models. On the three matched mixed-reference seeds,
-novelty is 54.73% for the denoiser and 49.43% for radial AR. Correct-window
-novel yield is 16.90% and 26.97%, respectively. Other decoder or training
-ablations can share one sentence if they help interpret the main result.
-[Matched three-seed comparison](../../artifacts/final_paper_20261212/results/n24/three_way/RESULTS.md)
+Keep the denoiser as a short example of why novelty and useful yield differ. With the three matched mixed-reference seeds it generated **54.73%** novel masks against **49.43%** for radial AR, while novel, in-window yields were **16.90%** and **26.97%**. The five-fit AR number in Table 1 uses a different seed average. [Matched three-seed results](../../artifacts/final_paper_20261212/results/n24/three_way/RESULTS.md)
 
-The five-fit 48-site shell comparison can support the abstract's spatial
-feature claim in one line. Three distance shells improve balanced UMA yield
-over nearest-shell plus distance-decay summaries by 1.96 ± 0.32 points for
-CVAE and 2.83 ± 1.46 for AR. Varad already covers the older three-fit result
-for adding context. Angular summaries, the separate supervised vacancy-pair
-study, and your independent audit are available if a specific observation
-helps the argument. Keep the vacancy-pair observable separate from 24-site
-layer order. Identify proposed follow-up experiments as proposals.
-[Shell effects](../../artifacts/final_paper_20261212/results/n48/frozen_final/static_paired_contrasts.csv) · [Angular study](../../reports/angular_20261110/report.tex) · [Vacancy pairing](../../artifacts/final_paper_20261212/results/n48/anchor_common_pool/) · [Independent audit](https://github.com/rsilvabuarque/ECE285-1/pull/1)
+Section 4 already includes the 48-site shell comparison. Section 6 has a separate three-fit angular-decoder control. Its angle histogram changed balanced UMA yield by **+0.06 ± 1.02 points** against a width-matched radial control. Keep this distinct from giving SOAP to the encoder. [Angular control measurements](../../artifacts/angular_20261110/development_aggregated/paired_control_summary.csv) If you use your independent audit or the supervised vacancy-pair study, identify the cell size, observable and evaluation protocol, and explain what that particular result adds. In-plane vacancy pairing and the 24-site layer-normal order used here are different observables. The core of the section is supported by completed development experiments. [Independent audit](https://github.com/rsilvabuarque/ECE285-1/pull/1) · [Vacancy-pair results](../../artifacts/final_paper_20261212/results/n48/anchor_common_pool/)
 
 ## AI writing handoff
 
-Attach [the reviewed report](reviews/ricardo_varad_pr2_reviewed.pdf), [this guide](BEIHAO.md),
-[the paper overview](PAPER_OVERVIEW.md), [your current fragment](sections/ablations_beihao.tex),
-[the figure](figures/latent_control.pdf), [the results](../../artifacts/final_paper_20261212/results/n24/three_way/RESULTS.md)
-and [paired contrasts](../../artifacts/final_paper_20261212/results/n24/three_way/three_way_contrasts.csv).
-For exact intervention values use [the metric table](../../artifacts/final_paper_20261212/results/n24/three_way/three_way_results.csv).
-Include [references.bib](references.bib) for citations and the relevant
-source table for any optional 48-site comparison. The same prompt works in
-ChatGPT or Claude.
+Start with [the current PDF](main.pdf), [Section 6](sections/ablations_beihao.tex), [Section 3.2](sections/evaluation.tex), [Varad’s Section 5](sections/collapse_varad.tex) and [the overview](PAPER_OVERVIEW.md). Supply [the summary](../../artifacts/final_paper_20261212/results/n24/three_way/RESULTS.md), [metric rows](../../artifacts/final_paper_20261212/results/n24/three_way/three_way_results.csv), [paired contrasts](../../artifacts/final_paper_20261212/results/n24/three_way/three_way_contrasts.csv), [intervention figure](figures/latent_control.pdf) and [joint table](tables/n24_joint.tex). If you have a separate draft, attach that as well. The following prompt works with ChatGPT or Claude.
 
-> Read the reviewed Ricardo–Varad PDF through Section 5 and draft Section 6
-> in my voice using BEIHAO.md. Return one LaTeX fragment for ablations_beihao.tex
-> of about two pages including the existing figure. Preserve sec:ablations,
-> fig:latent-control, and the figure path. Use cross-references for figure and
-> section numbers. Begin with the question left by Varad's radial intervention.
-> Explain the single encoder change, what each figure panel measures, and how
-> the TRAIN-derived direction was tested. Then compare standard and calibrated
-> SOAP on energy alone. Define the 18-request joint test and compare its two
-> SOAP samplers with explicit-order AR. Write for readers who understand a
-> basic CVAE but have never measured order in a crystal.
->
-> Use one matched three-seed denoiser comparison to illustrate the difference
-> between novelty and yield. Give any 48-site evidence its own context.
-> Distinguish measured outcomes from explanations, distinguish TRAIN units
-> from variation across fits, and state the energy reference for reported
-> results. Include a separate claim-to-source list giving the metric row,
-> comparator, denominator, and fit count. Flag unsupported claims for me
-> to verify before including them.
+> Help me revise the existing Section 6 for readers of a deep generative models course. Preserve my supported observations and voice. Connect Section 5’s posterior swap to the SOAP swap, then explain zeroing the latent, moving along a direction fitted on TRAIN after training, and the energy-only and joint-request results. Explain what each comparison establishes. Use the definitions in Section 3.2 and the existing figure and table. Keep a short matched negative result and the three-seed denoiser comparison. Return a LaTeX fragment for sections/ablations_beihao.tex, including its existing figure and table calls, and a separate checklist mapping each quantitative claim to its source row, task, reference and fit count. Flag inconsistencies for me to resolve.
 
-Check the returned numbers against the linked tables, build the paper, and
-send the reviewed fragment on a personal writing branch targeting
-`project/final-paper-20261208`. [Shared workflow](README.md#ai-assisted-writing) · [Build instructions](README.md#build-and-edit)
+Review the wording and numbers yourself. Keep the labels `sec:ablations`, `fig:latent-control` and `tab:n24-joint` and use LaTeX cross-references. When changing table contents, edit the generator and regenerate the table from its CSV. Submit your revision against `project/final-paper-20261208`. [Build and branch instructions](README.md#build-and-edit)

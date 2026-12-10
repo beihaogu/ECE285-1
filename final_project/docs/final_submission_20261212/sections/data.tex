@@ -26,8 +26,9 @@ $n=12$ retained Li, giving Li$_{12}$Co$_{24}$O$_{48}$ and 84 present atoms.
 Of 10,496 distinct occupancy patterns under 288 parent permutations,
 9,856 are in the development pool (SEARCH), 128 in validation (VAL), and
 512 in a protected TEST set. We select the same 2,048 TRAIN patterns from
-SEARCH before using their energies. Every mask identifies an initial vacancy
-pattern and an archived endpoint with atoms relaxed at fixed cell. We
+SEARCH before using their energies. Each mask identifies an initial vacancy
+pattern. We relax the atomic positions at fixed cell with each potential and
+associate the endpoint labels with the starting mask. We
 compare three energy references: UMA on MACE-relaxed endpoints, UMA on
 UMA-relaxed endpoints, and MACE on MACE-relaxed endpoints. This design
 lets us change the geometry while holding the scoring model fixed, or
@@ -37,21 +38,22 @@ separately for each reference. The percentiles describe the labelled
 configurations, with each TRAIN orbit receiving the same weight.
 
 \paragraph{Features and identity.}
-Periodic graphs connect sites based on the minimum distance between their
-periodic images. We group neighbors into distance shells, or sets of sites
-at the same radial distance from a central site. At generation the decoder
-uses the assignments made so far to count occupied, vacant, and unassigned
-sites in each shell. Neighbor summaries give the decoder information about
-local arrangement as it builds a full mask. Angular summaries add information
-about directions that share the same radial distance.
+To describe a site's surroundings, we group neighboring periodic images
+at the same distance into a shell. At each generation step, the decoder
+can see what fraction of each shell is already occupied, already vacant,
+or still unassigned. Each periodic image contributes to its shell.
+These fractions distinguish nearby clusters of vacancies from more
+dispersed vacancies. Angular summaries also distinguish neighbors in
+different directions at the same distance.
 
 Smooth Overlap of Atomic Positions (SOAP) describes local atomic densities
 with a rotation-invariant summary of radial and angular information
 \citep{bartok2013}. We evaluate it on pristine-derived deletion coordinates at
 each candidate Li-site center, including empty sites, and use it as an encoder
 feature. The 24-site settings are $r_{\rm cut}=5$\,\AA, $n_{\max}=l_{\max}=4$,
-and a Gaussian width of $0.5$\,\AA. We normalize with TRAIN statistics and
-retain 146 of 390 channels after screening near-constant channels. At
+and a Gaussian width of $0.5$\,\AA. The encoder receives all 390 channels.
+We standardize 146 varying channels using TRAIN statistics and set
+the remaining 244 near-constant channels to zero. At
 generation the decoder receives the sampled latent as well as its request and
 prefix inputs.
 

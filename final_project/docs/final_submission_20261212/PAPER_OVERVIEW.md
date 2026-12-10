@@ -262,9 +262,13 @@ entry averages five paired fits or sampler replicates.
 - **The radial latent has little measured effect on yield.** In the mixed
   reference, setting $z=0$ changes the orbit in 13.49% of paired draws but
   changes useful yield by only $-0.048\pm0.351$ percentage points.
-- **SOAP gives physical steering, with a yield trade-off.** Zeroing the SOAP
-  latent cuts yield by roughly 9–10 points. Moving it in the fitted direction
-  changes layer order by about 1.4–1.5 TRAIN standard deviations across the
+- **SOAP gives physical steering, with a yield trade-off.** Sampling the
+  latent from another validation mask’s posterior in the same energy window
+  increases mixed-reference reconstruction loss by 8.79 ± 0.46 nats per
+  mask. This measures its use of mask-specific information. Zeroing the SOAP
+  latent cuts yield by roughly 9–10 points. Moving along a direction
+  fitted after training changes average layer order by about 1.4–1.5
+  TRAIN standard deviations across the
   three references. In the mixed reference, calibrating latent sampling
   improves SOAP energy-only yield from 21.43% to 23.74%. Radial AR gives
   26.60% on that energy-only task. On the separate joint task, original
