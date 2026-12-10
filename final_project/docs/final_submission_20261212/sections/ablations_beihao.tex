@@ -18,7 +18,8 @@ generation it still has only the request, the latent, and the site history.
 The SOAP encoder's validation KL is $5.45\pm0.12$ nats per mask. Drawing the
 latent from another validation mask's encoder distribution within the same
 energy window raises reconstruction NLL by $8.79\pm0.46$ nats per mask. The
-radial decoder barely responded to this swap (Sec.~\ref{sec:collapse}). The
+radial decoder barely responded to this swap (Sec.~\ref{sec:collapse};
+Fig.~\ref{fig:soap-latent-use}a,b). The
 SOAP latent therefore carries mask-specific information that the decoder
 uses. It also matters when generating fresh masks. With the request and
 site-sampling draws fixed, replacing a standard normal draw with $z=0$
@@ -58,6 +59,19 @@ energy-window yield by $-0.57\pm1.42$ points, which five fits do not resolve
 from zero. Steering thus shows control over the mean of one observable. It
 is not evidence of higher yield.
 
+\begin{figure}[t]
+  \centering
+  \includegraphics[width=\linewidth]{figures/soap_latent_use.pdf}
+  \caption{Latent use and energy-window yield in the 24-site benchmark under
+  each energy reference. (a) Validation KL. (b) Increase in reconstruction NLL
+  when a validation mask is decoded with a latent drawn from another mask's
+  encoder distribution in the same energy window. (c) Novel, correct-window
+  yield on the nine-request energy-only task. The window-calibrated sampler
+  keeps the trained SOAP weights and draws the latent from a Gaussian fitted
+  to each TRAIN energy window. Points and bars show means and sample standard
+  deviations over five fits.}
+  \label{fig:soap-latent-use}
+\end{figure}
 \paragraph{Does steering give the user the requested structures?}
 For energy alone, we changed where the latent is drawn and kept the trained
 SOAP weights fixed. In each TRAIN energy window we fitted a Gaussian to the
@@ -68,7 +82,8 @@ $2.32\pm0.98$ and $0.80\pm0.44$ points. A single Gaussian pooled over all
 windows changed mixed-reference yield by $-0.27\pm0.82$ points, so the gain
 comes from tying the latent draw to the energy request. Calibration did not
 close the gap to the model without a latent. The radial AR reached $26.60\%$
-on the same task. The calibrated SOAP CVAE stayed $2.86\pm1.01$,
+on the same task (Fig.~\ref{fig:soap-latent-use}c). The calibrated SOAP CVAE
+stayed $2.86\pm1.01$,
 $2.76\pm0.76$, and $3.55\pm0.79$ points below it and was lower in every
 paired fit under every reference.
 
