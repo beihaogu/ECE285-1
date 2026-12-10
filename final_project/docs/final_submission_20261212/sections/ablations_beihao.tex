@@ -1,19 +1,32 @@
 \section{Ablations and physical control}
 \label{sec:ablations}
+Section~\ref{sec:collapse} showed that the radial decoder barely uses its
+latent. Here we ask what a latent code can do once the decoder does use it.
+We apply three tests of increasing difficulty. Does a mask reconstruct better
+from its own latent than from another mask's? Does moving the latent shift
+the average layer order of generated masks? How often does an individual
+proposal meet the request? As in Sec.~\ref{sec:results}, values are for the
+mixed reference unless stated, as means and sample SDs over five paired fits.
+Where three values are listed, they are for the mixed, native UMA, and native
+MACE references in that order.
+
 \paragraph{Does the richer encoder use the latent?}
-We add a learned projection of the site-level SOAP descriptors to the graph
-encoder. This gives the encoder more information about the local arrangement
-and adds trainable parameters. The decoder still has only the request,
-latent, and site history at generation. Under the mixed reference, the SOAP
-encoder's validation KL is $5.45\pm0.12$ nats per mask. Drawing the
-latent from another validation mask's encoder distribution within the
-same energy window raises reconstruction NLL by $8.79\pm0.46$ nats per
-mask. The radial
-decoder barely responded to this swap (Sec.~\ref{sec:collapse}). Thus the
-SOAP latent carries information the decoder uses to reconstruct individual
-masks. It also matters when generating fresh masks. Replacing a standard
-normal draw with $z=0$ lowers mixed-reference energy-window yield by
-$9.75\pm1.75$ percentage points (Fig.~\ref{fig:latent-control}a).
+We add a learned projection of the site-level SOAP descriptors
+\citep{bartok2013} to the graph encoder. This changes both the information
+the encoder receives and its parameter count. The decoder is unchanged. At
+generation it still has only the request, the latent, and the site history.
+The SOAP encoder's validation KL is $5.45\pm0.12$ nats per mask. Drawing the
+latent from another validation mask's encoder distribution within the same
+energy window raises reconstruction NLL by $8.79\pm0.46$ nats per mask. The
+radial decoder barely responded to this swap (Sec.~\ref{sec:collapse}). The
+SOAP latent therefore carries mask-specific information that the decoder
+uses. It also matters when generating fresh masks. With the request and
+site-sampling draws fixed, replacing a standard normal draw with $z=0$
+changes the generated orbit in $96.42\pm0.49\%$ of paired draws and lowers
+energy-window yield by $9.75\pm1.75$, $9.38\pm1.07$, and $9.17\pm0.50$ points
+(Fig.~\ref{fig:latent-control}a). This reliance did not raise yield. With
+standard normal draws the SOAP CVAE is $5.91\pm1.07$, $5.41\pm1.85$, and
+$4.86\pm0.69$ points below the radial CVAE.
 \begin{figure}[t]
   \centering
   \includegraphics[width=\linewidth]{figures/latent_control.pdf}
@@ -27,57 +40,86 @@ $9.75\pm1.75$ percentage points (Fig.~\ref{fig:latent-control}a).
   \label{fig:latent-control}
 \end{figure}
 \paragraph{Can we steer the generated layers?}
-After training, we encode the TRAIN masks and measure their layer-order
-power $P$ (Sec.~\ref{sec:evaluation}). We subtract the mean of each quantity
-within its energy window, then take the direction in the two-dimensional
-latent space whose projection has the largest covariance with $P$. This
-removes between-window differences from the fit. To test the direction,
-we move only the projection of each latent draw from the 10th to the 90th
-percentile of a standard normal, keeping the energy request, perpendicular
-component and site-sampling draws fixed. Under the mixed reference, the
-average order rises by $1.449\pm0.136$ TRAIN standard deviations for SOAP
-and changes by $-0.008\pm0.011$ for the radial CVAE
-(Fig.~\ref{fig:latent-control}b). Each shift averages all paired masks
-and uses the spread of $P$ across the 2,048 TRAIN masks as its unit.
-The error bars describe variation across model fits.
+The training objective has no term for layer order, so we look for it after
+training. We encode the TRAIN masks and measure their layer-order power $P$
+(Sec.~\ref{sec:evaluation}). We subtract the mean of each quantity within its
+energy window, then take the direction in the two-dimensional latent space
+whose projection has the largest covariance with $P$. Differences between
+windows therefore do not enter the fit. To test the direction, we move only
+the projection of each latent draw from the 10th to the 90th percentile of a
+standard normal, keeping the energy request, the perpendicular component, and
+the site-sampling draws fixed. Average order rises by $1.449\pm0.136$,
+$1.389\pm0.115$, and $1.478\pm0.136$ TRAIN SDs for SOAP. For the radial CVAE
+it changes by $-0.008\pm0.011$ under the mixed reference
+(Fig.~\ref{fig:latent-control}b). Each shift averages all paired masks and
+uses the spread of $P$ across the 2,048 TRAIN masks as its unit. The error
+bars describe variation across fits. The same sweep changes SOAP
+energy-window yield by $-0.57\pm1.42$ points, which five fits do not resolve
+from zero. Steering thus shows control over the mean of one observable. It
+is not evidence of higher yield.
 
 \paragraph{Does steering give the user the requested structures?}
-For energy alone, we changed the distribution of latent draws with the
-trained SOAP weights fixed. In each TRAIN energy window we fitted a
-Gaussian matching the encoder's posterior means and their uncertainty.
-Sampling from that window's Gaussian raised mixed-reference yield
-from $21.43\%$ to $23.74\%$ ($+2.31\pm0.81$ points). The radial AR
-still reached $26.60\%$ on the same task.
+For energy alone, we changed where the latent is drawn and kept the trained
+SOAP weights fixed. In each TRAIN energy window we fitted a Gaussian to the
+encoder's posterior means and variances, then sampled $z$ from the Gaussian
+of the requested window. Yield rose from $21.43\%$ to $23.74\%$, a gain of
+$2.31\pm0.81$ points. The gains under the native references were
+$2.32\pm0.98$ and $0.80\pm0.44$ points. A single Gaussian pooled over all
+windows changed mixed-reference yield by $-0.27\pm0.82$ points, so the gain
+comes from tying the latent draw to the energy request. Calibration did not
+close the gap to the model without a latent. The radial AR reached $26.60\%$
+on the same task. The calibrated SOAP CVAE stayed $2.86\pm1.01$,
+$2.76\pm0.76$, and $3.55\pm0.79$ points below it and was lower in every
+paired fit under every reference.
 
 \input{tables/n24_joint}
-For a joint request, the SOAP sampler uses a regression fitted on TRAIN
-to translate the desired order quartile in that energy window into a
-latent projection bounded by the range of the steering sweep. The
-calibrated sampler uses the same target projection with its window-specific
-Gaussian. As a direct comparison, the explicit-order AR receives the
-standardized numerical order target as another input. The mixed-reference
-joint yields were $9.38\%$ for SOAP and $9.41\%$ after calibration
-($+0.03\pm0.17$ points). Explicit-order AR reached $11.72\%$ and had the
-highest joint yield across all three references (Table~\ref{tab:n24-joint}).
-Moving a latent coordinate can shift the mean order even when relatively
-few distinct proposals meet both thresholds.
+For a joint request (Sec.~\ref{sec:evaluation}), the SOAP sampler uses a
+regression fitted on TRAIN to translate the requested order quartile of that
+energy window into a latent projection, bounded by the range of the steering
+sweep. The calibrated sampler uses the same projection and draws the
+remaining variation from its window Gaussian. The explicit-order AR has no
+latent and receives the standardized order target as another input. Joint
+yield was $9.38\%$ for SOAP and $9.41\%$ after calibration. The paired change
+was $+0.03\pm0.17$, $+0.05\pm0.27$, and $+0.07\pm0.41$ points, so calibration
+left joint yield unchanged. Explicit-order AR reached $11.72\%$ and exceeded
+calibrated SOAP by $2.31\pm0.81$, $2.43\pm0.91$, and $1.53\pm0.53$ points
+(Table~\ref{tab:n24-joint}). The sweep in Fig.~\ref{fig:latent-control}b and
+this quartile-targeted test ask different questions. A latent coordinate can
+shift the mean order while few distinct proposals meet both thresholds.
 
 \paragraph{Other ways of changing generation.}
-Restricting the CVAE decoder to local context removes its recurrent memory
-of earlier sites. This reduced mixed-reference energy-window yield by
-$9.15\pm0.87$ points relative to the radial CVAE. Allowing the first
-0.1 nat of KL per latent dimension without an incremental penalty changed
-local-CVAE yield by $-0.03\pm0.24$ points. A decoder that first assigned
-Li counts to layers and then filled their sites also lost $9.23\pm1.12$
-points relative to the radial CVAE. A masked denoiser, which fills hidden
-sites in stages, illustrates the trade-off between novelty and targeting.
-Across three matched fits it produced more distinct novel masks than
-radial AR ($54.73\%$ versus $49.43\%$ of attempts), yet fewer qualified
-for the requested energy window ($16.90\%$ versus $26.97\%$).
+None of the decoder changes we tried raised yield. Restricting the decoder to
+local context removes its recurrent memory of earlier sites. This lowered
+energy-window yield by $9.15\pm0.87$ points for the CVAE and $7.82\pm1.05$
+points for the AR, each against its radial control. Allowing the first 0.1
+nat of KL per latent dimension without penalty changed local-CVAE yield by
+$-0.03\pm0.24$ points. A decoder that first assigns Li counts to layers and
+then fills their sites lost $9.23\pm1.12$ points as a CVAE and $8.63\pm0.70$
+as an AR. Its latent stayed unused, with a validation KL of
+$0.0067\pm0.0034$ nats per mask and a yield change of $-0.03\pm0.27$ points
+when $z$ is set to zero. These five variants average 18.0--18.8\% yield,
+below one-swap mutation at $19.91\%$ (Table~\ref{tab:n24-main}).
+
+A masked denoiser, which fills hidden sites in stages of four, shows that
+novelty and targeting can diverge. Across three matched fits it produced more
+distinct novel masks than radial AR, $54.73\%$ against $49.43\%$ of attempts,
+a paired difference of $+5.30\pm0.77$ points. Fewer of them qualified for the
+requested energy window, $16.90\%$ against $26.97\%$, a paired difference of
+$-10.08\pm0.55$ points. The denoiser was also $3.47\pm0.99$ points below
+one-swap mutation on those seeds. The three-fit AR mean differs from the
+five-fit value in Table~\ref{tab:n24-main}. This result is limited to the
+tested denoiser and its reveal schedule.
 
 A separate three-fit, 48-site experiment added angles between assigned
-neighbors to the decoder. A histogram of neighbor-pair angles changed
-balanced UMA yield by $+0.06\pm1.02$ points relative to a radial control
-with the same input width. This comparison concerns the information
-available while choosing sites. The SOAP experiment changes what the
-encoder can read from a complete mask during training.
+neighbors to the decoder. Against radial controls with the same input width,
+a histogram of neighbor-pair angles changed balanced UMA yield by
+$+0.06\pm1.02$ points, a smooth angular descriptor by $-2.26\pm1.31$, and a
+directional message context by $-1.88\pm1.36$. None of the three helped. This
+comparison concerns the information available while choosing sites. The SOAP
+experiment changes what the encoder can read from a complete mask during
+training.
+
+Taken together, the richer encoder made the latent informative and
+steerable. In every yield comparison we ran, on energy alone and on joint
+requests, an AR model without a latent produced more qualifying structures
+than the SOAP CVAE.
