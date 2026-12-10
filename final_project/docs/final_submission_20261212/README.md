@@ -1,17 +1,19 @@
 # Final paper writing packet
 
-[Read the compiled collaboration draft](main.pdf) or edit [the LaTeX source](main.tex).
-The draft contains Ricardo's sections, the shared main results table, and two figures.
-Varad and Beihao have their own section files and guides, with links to
-the evidence for each section.
+**Current reading copy for Beihao.** The [reviewed Ricardo–Varad PDF](reviews/ricardo_varad_pr2_reviewed.pdf)
+contains Sections 1–5 and the discussion, with Section 6 reserved for Beihao.
+It combines the shared draft with [Varad's PR #2](https://github.com/rsilvabuarque/ECE285-1/pull/2)
+at `a7ed439` and the December 9 review corrections. Figure 3 is the shared
+latent intervention figure. The [base-branch PDF](main.pdf) and its
+[LaTeX source](main.tex) precede integration of Varad's PR.
 
 **Start with the [paper overview and DGM primer](PAPER_OVERVIEW.md).** It maps
 the sections to their authors, explains how AR and CVAE work on vacancy
 masks, and summarizes the evidence behind the paper's claims.
 
-**Varad's revision starts here.** The [updated guide](VARAD.md#what-to-keep-and-change-from-the-preview)
-reviews the three-page preview and Overleaf bundle. It shows what to reuse
-from the 48-site analysis and how to lead with the 24-site results in this draft.
+**Beihao's section starts where Varad's ends.** Use the [updated guide](BEIHAO.md)
+for the SOAP steering experiment, calibration, joint energy-and-order scoring,
+and supporting ablations.
 
 | Writer | Sections | Start here |
 | --- | --- | --- |
@@ -44,7 +46,7 @@ The radial models have similar yields, and the SOAP experiment shows how a
 latent can provide physical steering. The overview explains the evidence
 and why the two findings belong in different parts of the paper.
 
-Use the prompt and attachment list for your section.
+For Section 6, give the writing assistant the [reviewed Ricardo–Varad PDF](reviews/ricardo_varad_pr2_reviewed.pdf) so it can read the completed Section 5. Use the prompt and attachment list for your section.
 [Varad's handoff](VARAD.md#ai-writing-handoff) · [Beihao's handoff](BEIHAO.md#ai-writing-handoff)
 
 1. Give ChatGPT or Claude your guide, the current LaTeX fragments, and the
